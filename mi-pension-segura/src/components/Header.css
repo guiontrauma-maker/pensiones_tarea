@@ -1,0 +1,201 @@
+
+.header {
+  width: 100%;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 3px 15px rgba(24, 59, 86, 0.08);
+}
+
+.header-contenido {
+  width: 100%;
+  max-width: none;
+  min-height: 100px;
+  margin: 0;
+  padding: 14px 3%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.header-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #183B56;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.marca-icono {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #183B56;
+  color: #D5AD68;
+  font-size: 28px;
+}
+
+.header-marca strong {
+  display: block;
+  font-size: 22px;
+}
+
+.header-marca small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #397C78;
+}
+
+.navegacion {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: nowrap;
+  margin-left: 35px;
+}
+
+.enlace {
+  color: #183B56;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 0;
+  border-bottom: 3px solid transparent;
+  transition: 0.2s ease;
+  white-space: nowrap;
+}
+
+.enlace:hover,
+.enlace.activo {
+  color: #397C78;
+  border-bottom-color: #D5AD68;
+}
+
+.boton-asesoria {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #397C78;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(57, 124, 120, 0.2);
+  transition: 0.25s ease;
+}
+
+.boton-asesoria:hover {
+  background: #183B56;
+  transform: translateY(-2px);
+}
+
+.menu-movil {
+  display: none;
+  border: none;
+  background: #183B56;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.enlace:focus-visible,
+.boton-asesoria:focus-visible,
+.menu-movil:focus-visible {
+  outline: 3px solid #D5AD68;
+  outline-offset: 4px;
+}
+
+/* TABLET Y PANTALLAS MEDIANAS */
+
+@media (max-width: 1250px) {
+  .header-contenido {
+    flex-wrap: wrap;
+    min-height: 85px;
+  }
+
+  .menu-movil {
+    display: grid;
+    place-items: center;
+  }
+
+  .navegacion {
+    display: none;
+    width: 100%;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    margin-left: 0;
+    padding: 12px 0;
+  }
+
+  .navegacion.abierta {
+    display: flex;
+  }
+
+  .enlace {
+    padding: 13px 12px;
+    font-size: 17px;
+    border-bottom: none;
+    border-radius: 8px;
+  }
+
+  .enlace:hover,
+  .enlace.activo {
+    background: #F5F1E8;
+  }
+
+  .boton-asesoria {
+    width: 100%;
+    margin-top: 8px;
+    padding: 15px;
+    font-size: 17px;
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 480px) {
+  .header-contenido {
+    min-height: 76px;
+    padding: 12px 4%;
+    gap: 12px;
+  }
+
+  .marca-icono {
+    width: 42px;
+    height: 42px;
+    font-size: 24px;
+  }
+
+  .header-marca {
+    gap: 9px;
+  }
+
+  .header-marca strong {
+    font-size: 17px;
+  }
+
+  .header-marca small {
+    font-size: 10px;
+  }
+
+  .menu-movil {
+    padding: 10px;
+  }
+}
