@@ -1,70 +1,86 @@
 
 .header {
   width: 100%;
-  background: #ffffff;
+  background: #FFFFFF;
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 3px 15px rgba(24, 59, 86, 0.08);
+  box-shadow: 0 3px 15px rgba(36, 75, 58, 0.10);
 }
 
 .header-contenido {
   width: 100%;
   max-width: none;
-  min-height: 100px;
+  min-height: 110px;
   margin: 0;
-  padding: 14px 3%;
+  padding: 12px 3%;
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
+  gap: 18px;
 }
 
 .header-marca {
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: #183B56;
+  gap: 15px;
+  color: #244B3A;
   text-decoration: none;
   flex-shrink: 0;
 }
 
-.marca-icono {
-  width: 50px;
-  height: 50px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  background: #183B56;
-  color: #D5AD68;
-  font-size: 28px;
+/* LOGOTIPO */
+
+.marca-logo {
+  width: 140px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.marca-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.marca-texto {
+  display: block;
 }
 
 .header-marca strong {
   display: block;
   font-size: 22px;
+  color: #244B3A;
 }
 
 .header-marca small {
   display: block;
   margin-top: 4px;
   font-size: 13px;
-  color: #397C78;
+  color: #527A5B;
+  white-space: nowrap;
 }
+
+/* NAVEGACIÓN */
 
 .navegacion {
   flex: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 18px;
   flex-wrap: nowrap;
-  margin-left: 35px;
+  margin-left: 22px;
 }
 
 .enlace {
-  color: #183B56;
+  color: #244B3A;
   text-decoration: none;
   font-size: 15px;
   font-weight: 600;
@@ -76,38 +92,44 @@
 
 .enlace:hover,
 .enlace.activo {
-  color: #397C78;
-  border-bottom-color: #D5AD68;
+  color: #8C3545;
+  border-bottom-color: #8C3545;
 }
+
+/* BOTÓN DE ASESORÍA */
 
 .boton-asesoria {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  padding: 14px 20px;
+  padding: 14px 17px;
+  margin-left: 5px;
   border: none;
   border-radius: 10px;
-  background: #397C78;
-  color: #ffffff;
+  background: #8C3545;
+  color: #FFFFFF;
   font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(57, 124, 120, 0.2);
+  box-shadow: 0 4px 12px rgba(140, 53, 69, 0.20);
   transition: 0.25s ease;
+  flex-shrink: 0;
 }
 
 .boton-asesoria:hover {
-  background: #183B56;
+  background: #244B3A;
   transform: translateY(-2px);
 }
+
+/* MENÚ MÓVIL */
 
 .menu-movil {
   display: none;
   border: none;
-  background: #183B56;
-  color: white;
+  background: #244B3A;
+  color: #FFFFFF;
   padding: 12px;
   border-radius: 10px;
   cursor: pointer;
@@ -116,7 +138,7 @@
 .enlace:focus-visible,
 .boton-asesoria:focus-visible,
 .menu-movil:focus-visible {
-  outline: 3px solid #D5AD68;
+  outline: 3px solid #8C3545;
   outline-offset: 4px;
 }
 
@@ -157,12 +179,13 @@
 
   .enlace:hover,
   .enlace.activo {
-    background: #F5F1E8;
+    background: #F3EDE5;
   }
 
   .boton-asesoria {
     width: 100%;
     margin-top: 8px;
+    margin-left: 0;
     padding: 15px;
     font-size: 17px;
   }
@@ -177,10 +200,9 @@
     gap: 12px;
   }
 
-  .marca-icono {
-    width: 42px;
-    height: 42px;
-    font-size: 24px;
+  .marca-logo {
+    width: 65px;
+    height: 55px;
   }
 
   .header-marca {
@@ -193,6 +215,7 @@
 
   .header-marca small {
     font-size: 10px;
+    white-space: normal;
   }
 
   .menu-movil {

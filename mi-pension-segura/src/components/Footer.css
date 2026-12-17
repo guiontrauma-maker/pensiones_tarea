@@ -1,6 +1,6 @@
 
 .footer {
-  background: #183B56;
+  background: #244B3A;
   color: #FFFFFF;
   padding: 55px 6% 20px;
 }
@@ -16,11 +16,12 @@
 
 .footer h2 {
   font-size: 28px;
+  color: #FFFFFF;
 }
 
 .footer h3 {
   font-size: 20px;
-  color: #D5AD68;
+  color: #E8B9BF;
 }
 
 .footer p,
@@ -36,12 +37,13 @@
 }
 
 .footer-enlaces a {
-  color: white;
+  color: #FFFFFF;
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .footer-enlaces a:hover {
-  color: #D5AD68;
+  color: #E8B9BF;
 }
 
 .footer-final {

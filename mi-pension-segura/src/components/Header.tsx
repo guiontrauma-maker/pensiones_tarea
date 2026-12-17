@@ -4,7 +4,6 @@ import { NavLink } from "react-router-dom";
 import { Menu, X, MessageCircle } from "lucide-react";
 import "./Header.css";
 
-
 const WHATSAPP_NUMBER = "";
 
 function Header() {
@@ -35,7 +34,6 @@ function Header() {
     { nombre: "Inicio", ruta: "/" },
     { nombre: "Tipos de pensión", ruta: "/pensiones" },
     { nombre: "Requisitos", ruta: "/requisitos" },
-    { nombre: "Guía de trámites", ruta: "/tramites" },
     { nombre: "Preguntas frecuentes", ruta: "/preguntas" },
     { nombre: "Contacto", ruta: "/contacto" },
   ];
@@ -45,11 +43,16 @@ function Header() {
       <div className="header-contenido">
 
         <NavLink to="/" className="header-marca" onClick={cerrarMenu}>
-          <span className="marca-icono">✦</span>
+          <span className="marca-logo">
+            <img
+              src="/images/logo.png"
+              alt="Logo de Respaldo Pleno"
+            />
+          </span>
 
-          <span>
-            <strong>Mi Pensión Segura</strong>
-            <small>Tu tranquilidad comienza con información clara.</small>
+          <span className="marca-texto">
+            <strong>RESPALDO PLENO</strong>
+            <small>pensiones integrales y acompañamiento en tu jubilación</small>
           </span>
         </NavLink>
 

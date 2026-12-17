@@ -3,14 +3,18 @@
 
 :root {
   font-family: 'DM Sans', Arial, sans-serif;
-  color: #183B56;
-  background: #F5F1E8;
+  color: #244B3A;
+  background: #F3EDE5;
 
-  --azul: #183B56;
-  --verde: #397C78;
-  --crema: #F5F1E8;
-  --dorado: #D5AD68;
+  --verde: #244B3A;
+  --verde-secundario: #527A5B;
+  --rojo: #8C3545;
+  --crema: #F3EDE5;
   --blanco: #FFFFFF;
+
+  /* Compatibilidad con estilos anteriores */
+  --azul: #244B3A;
+  --dorado: #8C3545;
 }
 
 * {
@@ -64,7 +68,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid var(--dorado);
+  outline: 3px solid var(--rojo);
   outline-offset: 4px;
 }
 

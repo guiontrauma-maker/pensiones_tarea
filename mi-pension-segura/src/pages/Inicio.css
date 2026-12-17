@@ -6,8 +6,8 @@
 .inicio {
   width: 100%;
   overflow: hidden;
-  background: #F5F1E8;
-  color: #183B56;
+  background: #F3EDE5;
+  color: #244B3A;
 }
 
 .inicio button,
@@ -17,7 +17,7 @@
 
 .inicio button:focus-visible,
 .inicio a:focus-visible {
-  outline: 3px solid #D5AD68;
+  outline: 3px solid #8C3545;
   outline-offset: 4px;
 }
 
@@ -32,7 +32,7 @@
   align-items: center;
   overflow: hidden;
   isolation: isolate;
-  background: #183B56;
+  background: #244B3A;
   color: #FFFFFF;
 }
 
@@ -51,20 +51,14 @@
   object-fit: cover;
   object-position: center center;
   image-rendering: auto;
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
   animation: heroZoom 7s ease-in-out both;
 }
 
-/* FILTRO AZUL REDUCIDO */
-
 .hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(15, 42, 61, 0.65) 0%,
-    rgba(15, 42, 61, 0.40) 45%,
-    rgba(15, 42, 61, 0.08) 100%
-  );
+  display: none !important;
 }
 
 .hero-contenido {
@@ -131,15 +125,15 @@
 }
 
 .hero-boton-principal {
-  background: #D5AD68;
-  color: #183B56;
-  border: 2px solid #D5AD68;
+  background: #8C3545;
+  color: #FFFFFF;
+  border: 2px solid #8C3545;
 }
 
 .hero-boton-whatsapp {
-  background: #2164D5;
+  background: #527A5B;
   color: #FFFFFF;
-  border: 2px solid #2164D5;
+  border: 2px solid #527A5B;
 }
 
 .hero-boton-principal:hover,
@@ -162,7 +156,7 @@
 }
 
 .hero-confianza svg {
-  color: #e9e5aa;
+  color: #F3D8A5;
   flex-shrink: 0;
 }
 
@@ -194,8 +188,8 @@
 }
 
 .hero-controles > button:hover {
-  background: #D5AD68;
-  color: #183B56;
+  background: #8C3545;
+  color: #FFFFFF;
 }
 
 .hero-puntos {
@@ -217,7 +211,7 @@
 
 .hero-puntos .punto.activo {
   width: 34px;
-  background: #D5AD68;
+  background: #8C3545;
 }
 
 .hero-controles .hero-pausa {
@@ -238,20 +232,20 @@
   flex-wrap: wrap;
   gap: 55px;
   background: #FFFFFF;
-  box-shadow: 0 5px 20px rgba(24,59,86,0.06);
+  box-shadow: 0 5px 20px rgba(36,75,58,0.06);
 }
 
 .confianza-elemento {
   display: flex;
   align-items: center;
   gap: 14px;
-  color: #183B56;
+  color: #244B3A;
   font-size: 19px;
   font-weight: 600;
 }
 
 .confianza-elemento svg {
-  color: #397C78;
+  color: #527A5B;
   flex-shrink: 0;
 }
 
@@ -267,7 +261,7 @@
 
 .seccion-etiqueta {
   display: inline-block;
-  color: #397C78;
+  color: #8C3545;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 1.6px;
@@ -275,26 +269,30 @@
 }
 
 .seccion-encabezado h2 {
-  color: #183B56;
+  color: #244B3A;
   font-size: clamp(30px, 4vw, 44px);
   line-height: 1.3;
   margin-bottom: 20px;
 }
 
 .seccion-encabezado p {
-  color: #536572;
+  color: #59665E;
   font-size: 20px;
   line-height: 1.7;
 }
 
 /* ========================================
-   TARJETAS DE PENSIONES
+   SECCIÓN 1: TIPOS DE PENSIÓN
 ======================================== */
 
 .seccion-pensiones {
   padding: 100px 6%;
-  background: #c5d9e2;
+  background: #E6E9DE;
 }
+
+/* ========================================
+   GRID DE TARJETAS DE PENSIONES
+======================================== */
 
 .pensiones-grid {
   max-width: 1250px;
@@ -308,20 +306,20 @@
   background: #FFFFFF;
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 8px 28px rgba(24,59,86,0.08);
+  box-shadow: 0 8px 28px rgba(36,75,58,0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .pension-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 16px 35px rgba(24,59,86,0.15);
+  box-shadow: 0 16px 35px rgba(36,75,58,0.15);
 }
 
 .pension-imagen {
   width: 100%;
   height: clamp(190px, 22vw, 280px);
   overflow: hidden;
-  background: #E8F0ED;
+  background: #E6E9DE;
 }
 
 .pension-imagen img {
@@ -343,13 +341,13 @@
 }
 
 .pension-contenido h3 {
-  color: #183B56;
+  color: #244B3A;
   font-size: 27px;
   margin-bottom: 15px;
 }
 
 .pension-contenido p {
-  color: #536572;
+  color: #59665E;
   font-size: 18px;
   line-height: 1.75;
   margin-bottom: 22px;
@@ -359,7 +357,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #397C78;
+  color: #8C3545;
   font-size: 18px;
   font-weight: 700;
   text-decoration: none;
@@ -368,7 +366,130 @@
 
 .pension-enlace:hover {
   gap: 16px;
-  color: #183B56;
+  color: #244B3A;
+}
+
+/* ========================================
+   SECCIÓN 2: FORMULARIO INDEPENDIENTE
+======================================== */
+
+.seccion-formulario-pension {
+  width: 100%;
+  padding: 90px 6%;
+  background: #F3EDE5;
+}
+
+.formulario-pension {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 45px;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border-radius: 22px;
+  box-shadow: 0 8px 28px rgba(36, 75, 58, 0.09);
+}
+
+.formulario-encabezado {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.formulario-encabezado h2 {
+  color: #244B3A;
+  font-size: clamp(29px, 4vw, 38px);
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+
+.formulario-encabezado p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #59665E;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.formulario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.formulario-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.formulario-campo label {
+  color: #244B3A;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.formulario-campo input,
+.formulario-campo select,
+.formulario-campo textarea {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  border: 1px solid #D8E0D4;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #244B3A;
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formulario-campo input::placeholder,
+.formulario-campo textarea::placeholder {
+  color: #89938B;
+}
+
+.formulario-campo textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.formulario-campo input:focus,
+.formulario-campo select:focus,
+.formulario-campo textarea:focus {
+  border-color: #527A5B;
+  box-shadow: 0 0 0 3px rgba(82, 122, 91, 0.12);
+}
+
+.formulario-comentario {
+  grid-column: 1 / -1;
+}
+
+.formulario-boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 28px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #8C3545;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.formulario-boton:hover {
+  background: #244B3A;
+  transform: translateY(-2px);
 }
 
 /* ========================================
@@ -389,8 +510,8 @@
   height: clamp(280px, 38vw, 500px);
   overflow: hidden;
   border-radius: 25px;
-  box-shadow: 0 12px 35px rgba(24,59,86,0.13);
-  background: #E8F0ED;
+  box-shadow: 0 12px 35px rgba(36,75,58,0.13);
+  background: #E6E9DE;
 }
 
 .orientacion-imagen img {
@@ -403,14 +524,14 @@
 }
 
 .orientacion-contenido h2 {
-  color: #183B56;
+  color: #244B3A;
   font-size: clamp(31px, 4vw, 43px);
   line-height: 1.3;
   margin: 15px 0 24px;
 }
 
 .orientacion-contenido p {
-  color: #536572;
+  color: #59665E;
   font-size: 19px;
   line-height: 1.8;
   margin-bottom: 20px;
@@ -425,7 +546,7 @@
   padding: 16px 25px;
   min-height: 58px;
   border-radius: 40px;
-  background: #183B56;
+  background: #244B3A;
   color: #FFFFFF;
   text-decoration: none;
   font-size: 18px;
@@ -434,70 +555,8 @@
 }
 
 .boton-secundario:hover {
-  background: #397C78;
+  background: #8C3545;
   transform: translateY(-3px);
-}
-
-/* ========================================
-   SECCIÓN DE PASOS
-======================================== */
-
-.seccion-pasos {
-  padding: 100px 6%;
-  background: #c5d9e2;
-}
-
-.pasos-grid {
-  max-width: 1250px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-}
-
-.paso-card {
-  position: relative;
-  padding: 38px 30px;
-  background: #FFFFFF;
-  border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(24,59,86,0.06);
-  transition: transform 0.3s ease;
-}
-
-.paso-card:hover {
-  transform: translateY(-7px);
-}
-
-.paso-numero {
-  position: absolute;
-  top: 20px;
-  right: 25px;
-  color: rgba(57,124,120,0.18);
-  font-size: 48px;
-  font-weight: 700;
-}
-
-.paso-icono {
-  width: 70px;
-  height: 70px;
-  display: grid;
-  place-items: center;
-  background: #E8F0ED;
-  color: #397C78;
-  border-radius: 18px;
-  margin-bottom: 25px;
-}
-
-.paso-card h3 {
-  color: #183B56;
-  font-size: 24px;
-  margin-bottom: 15px;
-}
-
-.paso-card p {
-  color: #536572;
-  font-size: 18px;
-  line-height: 1.75;
 }
 
 /* ========================================
@@ -506,7 +565,7 @@
 
 .inicio-cta {
   padding: 75px 8%;
-  background: linear-gradient(120deg, #183B56, #28566B);
+  background: linear-gradient(120deg, #244B3A, #527A5B);
   color: #FFFFFF;
   display: flex;
   justify-content: space-between;
@@ -521,8 +580,8 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  color: #D5AD68;
-  border: 2px solid rgba(213,173,104,0.55);
+  color: #E8B9BF;
+  border: 2px solid rgba(232,185,191,0.55);
   border-radius: 50%;
 }
 
@@ -538,7 +597,7 @@
 }
 
 .cta-contenido p {
-  color: #E5EDF2;
+  color: #E9EFEA;
   font-size: 18px;
   line-height: 1.7;
   margin: 0;
@@ -568,15 +627,15 @@
 }
 
 .cta-boton {
-  background: #D5AD68;
-  color: #183B56;
-  border: 2px solid #D5AD68;
+  background: #8C3545;
+  color: #FFFFFF;
+  border: 2px solid #8C3545;
 }
 
 .cta-whatsapp {
-  background: #2164D5;
+  background: #527A5B;
   color: #FFFFFF;
-  border: 2px solid #2164D5;
+  border: 2px solid #527A5B;
 }
 
 .cta-boton:hover,
@@ -612,6 +671,359 @@
 }
 
 /* ========================================
+   CALCULADORA DE PENSIÓN
+======================================== */
+
+.seccion-calculadora {
+  padding: 95px 6%;
+  background: #f0efef;
+}
+
+.calculadora-contenedor {
+  max-width: 1150px;
+  margin: auto;
+}
+
+.calculadora-introduccion {
+  max-width: 850px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.calculadora-etiqueta {
+  display: inline-block;
+  color: #8C3545;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.calculadora-introduccion h2 {
+  color: #244B3A;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.calculadora-introduccion p {
+  color: #59665E;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.calculadora-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #FFFFFF;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(36, 75, 58, 0.08);
+}
+
+.calculadora-controles {
+  padding: 48px 55px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  align-items: center;
+  gap: 55px;
+}
+
+.calculadora-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.calculadora-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.calculadora-campo label {
+  color: #244B3A;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.calculadora-titulo strong {
+  color: #8C3545;
+  font-size: 25px;
+  white-space: nowrap;
+}
+
+.calculadora-campo input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 9px;
+  border-radius: 20px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #527A5B 0%,
+    #527A5B var(--progreso),
+    #E1E7DF var(--progreso),
+    #E1E7DF 100%
+  );
+}
+
+.calculadora-campo input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 25px;
+  height: 25px;
+  border: 5px solid #FFFFFF;
+  border-radius: 50%;
+  background: #244B3A;
+  box-shadow: 0 2px 9px rgba(36,75,58,0.25);
+  cursor: grab;
+}
+
+.calculadora-campo input[type="range"]::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border: 5px solid #FFFFFF;
+  border-radius: 50%;
+  background: #244B3A;
+  box-shadow: 0 2px 9px rgba(36,75,58,0.25);
+  cursor: grab;
+}
+
+.calculadora-marcas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #718078;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: -7px;
+}
+
+.calculadora-ayuda {
+  color: #647168;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.calculadora-edad {
+  gap: 15px;
+}
+
+.calculadora-campo select {
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 16px;
+  border: 1px solid #D5DED5;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #244B3A;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.calculadora-resultado {
+  padding: 38px 55px;
+  background: #E6E9DE;
+  border-top: 1px solid #D8E0D4;
+  display: grid;
+  grid-template-columns: 0.8fr 1.5fr auto;
+  align-items: center;
+  gap: 35px;
+}
+
+.resultado-etiqueta {
+  color: #8C3545;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.resultado-semanas {
+  margin-top: 12px;
+  color: #244B3A;
+  font-size: clamp(35px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.resultado-semanas small {
+  display: block;
+  margin-top: 8px;
+  color: #527A5B;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.resultado-mensaje h3 {
+  color: #244B3A;
+  font-size: 19px;
+  line-height: 1.4;
+  margin-bottom: 9px;
+}
+
+.resultado-mensaje p,
+.resultado-edad {
+  color: #59665E;
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 9px;
+}
+
+.resultado-mensaje .resultado-edad {
+  color: #527A5B;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.calculadora-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 20px;
+  min-height: 55px;
+  border-radius: 40px;
+  background: #8C3545;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.calculadora-boton:hover {
+  background: #244B3A;
+  transform: translateY(-3px);
+}
+
+.calculadora-aviso {
+  max-width: 950px;
+  margin: 25px auto 0;
+  color: #68766C;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* ========================================
+   SECCIÓN DE ASESORÍA - SIN TARJETAS
+======================================== */
+
+.seccion-asesoria {
+  padding: 100px 7%;
+  background: #FFFFFF;
+}
+
+.asesoria-encabezado {
+  max-width: 900px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.asesoria-etiqueta {
+  display: inline-block;
+  color: #8C3545;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.asesoria-encabezado h2 {
+  color: #244B3A;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.25;
+  margin-bottom: 22px;
+}
+
+.asesoria-encabezado p {
+  max-width: 800px;
+  margin: auto;
+  color: #59665E;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.asesoria-lista {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #D8E0D4;
+  border-bottom: 1px solid #D8E0D4;
+}
+
+.asesoria-paso {
+  position: relative;
+  min-width: 0;
+  padding: 35px 28px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: background 0.3s ease;
+}
+
+.asesoria-paso + .asesoria-paso {
+  border-left: 1px solid #D8E0D4;
+}
+
+.asesoria-paso:hover {
+  background: #F3EDE5;
+}
+
+.asesoria-numero {
+  color: #8C3545;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 32px;
+}
+
+.asesoria-detalle {
+  width: 100%;
+}
+
+.asesoria-etapa {
+  display: inline-block;
+  color: #527A5B;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 13px;
+}
+
+.asesoria-paso h3 {
+  color: #244B3A;
+  font-size: 23px;
+  line-height: 1.3;
+  margin-bottom: 15px;
+}
+
+.asesoria-paso p {
+  color: #59665E;
+  font-size: 16px;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.asesoria-flecha {
+  color: #8C3545;
+  margin-top: 25px;
+  transition: transform 0.3s ease;
+}
+
+.asesoria-paso:hover .asesoria-flecha {
+  transform: translateX(7px);
+}
+
+/* ========================================
    TABLETS
 ======================================== */
 
@@ -630,22 +1042,39 @@
     padding: 80px 6%;
   }
 
-  .pasos-grid {
-    gap: 18px;
-  }
-
-  .paso-card {
-    padding: 30px 23px;
-  }
-
   .franja-confianza {
     gap: 30px;
   }
 
+  .asesoria-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .asesoria-paso:nth-child(3) {
+    border-left: none;
+    border-top: 1px solid #D8E0D4;
+  }
+
+  .asesoria-paso:nth-child(4) {
+    border-top: 1px solid #D8E0D4;
+  }
+
+  .calculadora-controles {
+    gap: 35px;
+  }
+
+  .calculadora-resultado {
+    grid-template-columns: 1fr 1.5fr;
+  }
+
+  .calculadora-boton {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
 }
 
 /* ========================================
-   CELULARES Y TABLETS PEQUEÑAS
+   TABLETS PEQUEÑAS Y CELULARES
 ======================================== */
 
 @media (max-width: 768px) {
@@ -660,11 +1089,7 @@
   }
 
   .hero-overlay {
-    background: linear-gradient(
-      90deg,
-      rgba(15,42,61,0.65),
-      rgba(15,42,61,0.35)
-    );
+    display: none !important;
   }
 
   .hero-contenido {
@@ -713,8 +1138,7 @@
     font-size: 18px;
   }
 
-  .seccion-pensiones,
-  .seccion-pasos {
+  .seccion-pensiones {
     padding: 75px 5%;
   }
 
@@ -735,6 +1159,24 @@
     font-size: 18px;
   }
 
+  .seccion-formulario-pension {
+    padding: 65px 5%;
+  }
+
+  .formulario-pension {
+    width: 100%;
+    padding: 30px 22px;
+  }
+
+  .formulario-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .formulario-comentario {
+    grid-column: auto;
+  }
+
   .seccion-orientacion {
     grid-template-columns: 1fr;
     gap: 38px;
@@ -743,15 +1185,6 @@
 
   .orientacion-imagen {
     height: 340px;
-  }
-
-  .pasos-grid {
-    grid-template-columns: 1fr;
-    max-width: 520px;
-  }
-
-  .paso-card {
-    padding: 35px;
   }
 
   .inicio-cta {
@@ -765,6 +1198,65 @@
     max-width: 420px;
   }
 
+  .calculadora-controles {
+    grid-template-columns: 1fr;
+    padding: 35px;
+    gap: 35px;
+  }
+
+  .calculadora-resultado {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 35px;
+  }
+
+  .calculadora-boton {
+    grid-column: auto;
+    justify-self: stretch;
+  }
+
+  .asesoria-lista {
+    grid-template-columns: 1fr;
+  }
+
+  .asesoria-paso {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    gap: 20px;
+    padding: 28px 10px;
+  }
+
+  .asesoria-paso + .asesoria-paso,
+  .asesoria-paso:nth-child(3),
+  .asesoria-paso:nth-child(4) {
+    border-left: none;
+    border-top: 1px solid #D8E0D4;
+  }
+
+  .asesoria-numero {
+    font-size: 42px;
+    margin: 0;
+  }
+
+  .asesoria-flecha {
+    display: none;
+  }
+
+  .seccion-asesoria {
+    padding: 75px 6%;
+  }
+
+  .asesoria-encabezado {
+    margin-bottom: 40px;
+  }
+
+  .asesoria-encabezado h2 {
+    font-size: 32px;
+  }
+
+  .asesoria-encabezado p {
+    font-size: 18px;
+  }
 }
 
 /* ========================================
@@ -837,6 +1329,37 @@
     font-size: 18px;
   }
 
+  .seccion-formulario-pension {
+    padding: 50px 5%;
+  }
+
+  .formulario-pension {
+    padding: 25px 17px;
+  }
+
+  .formulario-encabezado h2 {
+    font-size: 27px;
+  }
+
+  .formulario-encabezado p {
+    font-size: 16px;
+  }
+
+  .formulario-campo label {
+    font-size: 15px;
+  }
+
+  .formulario-campo input,
+  .formulario-campo select,
+  .formulario-campo textarea {
+    font-size: 16px;
+  }
+
+  .formulario-boton {
+    font-size: 15px;
+    padding: 14px 10px;
+  }
+
   .pension-imagen {
     height: 220px;
   }
@@ -865,6 +1388,74 @@
     font-size: 28px;
   }
 
+  .seccion-calculadora {
+    padding: 65px 5%;
+  }
+
+  .calculadora-introduccion h2 {
+    font-size: 31px;
+  }
+
+  .calculadora-introduccion p {
+    font-size: 17px;
+  }
+
+  .calculadora-controles {
+    padding: 28px 22px;
+  }
+
+  .calculadora-titulo {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .calculadora-titulo strong {
+    font-size: 22px;
+  }
+
+  .calculadora-marcas {
+    font-size: 11px;
+  }
+
+  .calculadora-resultado {
+    padding: 30px 23px;
+  }
+
+  .resultado-semanas {
+    font-size: 43px;
+  }
+
+  .calculadora-boton {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .seccion-asesoria {
+    padding: 65px 6%;
+  }
+
+  .asesoria-encabezado h2 {
+    font-size: 30px;
+  }
+
+  .asesoria-paso {
+    grid-template-columns: 52px 1fr;
+    gap: 15px;
+    padding: 25px 3px;
+  }
+
+  .asesoria-numero {
+    font-size: 35px;
+  }
+
+  .asesoria-paso h3 {
+    font-size: 21px;
+  }
+
+  .asesoria-paso p {
+    font-size: 16px;
+  }
 }
 
 /* ========================================
@@ -884,5 +1475,4 @@
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
-
 }

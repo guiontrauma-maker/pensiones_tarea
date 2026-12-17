@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -11,7 +11,6 @@ import {
   ShieldCheck,
   HeartHandshake,
   FileText,
-  CheckCircle2,
   Clock
 } from "lucide-react";
 
@@ -70,13 +69,46 @@ const pensiones = [
   }
 ];
 
+const etapasAsesoria = [
+  {
+    numero: "01",
+    etapa: "DIAGNÓSTICO",
+    titulo: "Revisión de semanas",
+    descripcion:
+      "Analizo tu reporte, tu régimen, tu fecha de baja y tu conservación de derechos."
+  },
+  {
+    numero: "02",
+    etapa: "ESTRATEGIA",
+    titulo: "Plan de cotización",
+    descripcion:
+      "La estrategia correcta para ti con las reglas nuevas, sin dejar de cotizar."
+  },
+  {
+    numero: "03",
+    etapa: "ESTUDIO",
+    titulo: "Estudio de retiro",
+    descripcion:
+      "Tu carpeta digital con escenarios de pensión, costos y la edad ideal para retirarte."
+  },
+  {
+    numero: "04",
+    etapa: "TRÁMITE",
+    titulo: "Acompañamiento",
+    descripcion:
+      "Preparamos tus documentos y te guío hasta que recibes tu pensión."
+  }
+];
+
 const imagenOrientacion = "/images/orientacion.jpg";
 
 function Inicio() {
   const [slideActual, setSlideActual] = useState(0);
   const [pausado, setPausado] = useState(false);
 
-  // Carrusel automático.
+  const [semanasCalculadora, setSemanasCalculadora] = useState(1000);
+  const [edadCalculadora, setEdadCalculadora] = useState(60);
+
   useEffect(() => {
     const reducirMovimiento = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -103,7 +135,7 @@ function Inicio() {
 
   const abrirWhatsApp = () => {
     if (!WHATSAPP_NUMBER) {
-      alert("El número de WhatsApp se agregará próximamente.");
+      alert("El número de WhatsApp todavía no está configurado.");
       return;
     }
 
@@ -118,14 +150,61 @@ function Inicio() {
     );
   };
 
+  // ENVÍO DEL FORMULARIO POR WHATSAPP
+
+  const enviarFormularioWhatsApp = (
+    e: FormEvent<HTMLFormElement>
+  ) => {
+    e.preventDefault();
+
+    if (!WHATSAPP_NUMBER) {
+      alert("El número de WhatsApp todavía no está configurado.");
+      return;
+    }
+
+    const formulario = e.currentTarget;
+    const datos = new FormData(formulario);
+
+    const nombre = datos.get("nombre") as string;
+    const correo = datos.get("correo") as string;
+    const horario = datos.get("horario") as string;
+    const pension = datos.get("pension") as string;
+    const comentario = datos.get("comentario") as string;
+
+    // Convierte la hora seleccionada al formato de 12 horas.
+    const [horas, minutos] = horario.split(":").map(Number);
+    const periodo = horas >= 12 ? "p. m." : "a. m.";
+    const horaFormato12 = horas % 12 || 12;
+    const horarioFormateado =
+      `${horaFormato12}:${String(minutos).padStart(2, "0")} ${periodo}`;
+
+    const mensaje = `
+Hola, me gustaría recibir orientación sobre mi pensión.
+
+Nombre: ${nombre}
+Correo electrónico: ${correo}
+Hora exacta de preferencia para contactarme: ${horarioFormateado}
+Tipo de pensión: ${pension}
+Comentario: ${comentario || "Sin comentarios adicionales"}
+
+Quedo pendiente. Gracias.
+    `;
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+    formulario.reset();
+  };
+
   const slide = slides[slideActual];
 
   return (
     <main className="inicio">
 
       {/* HERO PRINCIPAL CON CARRUSEL */}
-      <section className="hero">
 
+      <section className="hero">
         <div className="hero-fondo">
           <img
             key={slide.imagen}
@@ -159,7 +238,6 @@ function Inicio() {
           </div>
         </div>
 
-        {/* CONTROLES DEL CARRUSEL */}
         <div className="hero-controles">
           <button onClick={anterior} aria-label="Fotografía anterior">
             <ChevronLeft />
@@ -192,6 +270,7 @@ function Inicio() {
       </section>
 
       {/* FRANJA DE CONFIANZA */}
+
       <section className="franja-confianza">
         <div className="confianza-elemento">
           <ShieldCheck size={30} />
@@ -209,7 +288,163 @@ function Inicio() {
         </div>
       </section>
 
-      {/* TIPOS DE PENSIÓN */}
+      {/* CALCULADORA */}
+
+      <section className="seccion-calculadora" id="calculadora">
+        <div className="calculadora-contenedor">
+
+          <div className="calculadora-introduccion">
+            <span className="calculadora-etiqueta">
+              CALCULADORA DE PENSIÓN
+            </span>
+
+            <h2>
+              Mueve la barra y conoce tus semanas cotizadas
+            </h2>
+
+            <p>
+              Selecciona tus semanas cotizadas y tu edad para conocer
+              una orientación inicial sobre tu situación.
+            </p>
+          </div>
+
+          <div className="calculadora-panel">
+
+            <div className="calculadora-controles">
+
+              <div className="calculadora-campo">
+                <div className="calculadora-titulo">
+                  <label htmlFor="semanas">
+                    Semanas cotizadas
+                  </label>
+
+                  <strong>
+                    {semanasCalculadora.toLocaleString("es-MX")} semanas
+                  </strong>
+                </div>
+
+                <input
+                  id="semanas"
+                  type="range"
+                  min="0"
+                  max="2500"
+                  step="50"
+                  value={semanasCalculadora}
+                  onChange={(e) =>
+                    setSemanasCalculadora(Number(e.target.value))
+                  }
+                  style={{
+                    "--progreso": `${(semanasCalculadora / 2500) * 100}%`
+                  } as CSSProperties}
+                />
+
+                <div className="calculadora-marcas" aria-hidden="true">
+                  {[500, 1000, 1500, 2000, 2500].map((marca) => (
+                    <span key={marca}>
+                      {marca.toLocaleString("es-MX")}
+                    </span>
+                  ))}
+                </div>
+
+                <p className="calculadora-ayuda">
+                  La Ley 73 contempla un mínimo de 500 semanas reconocidas.
+                  Cada historial de cotización es diferente.
+                </p>
+              </div>
+
+              <div className="calculadora-campo calculadora-edad">
+                <label htmlFor="edad">
+                  ¿Qué edad tienes?
+                </label>
+
+                <select
+                  id="edad"
+                  value={edadCalculadora}
+                  onChange={(e) =>
+                    setEdadCalculadora(Number(e.target.value))
+                  }
+                >
+                  {Array.from({ length: 12 }, (_, i) => 55 + i).map(
+                    (edad) => (
+                      <option key={edad} value={edad}>
+                        {edad} años
+                      </option>
+                    )
+                  )}
+                </select>
+              </div>
+
+            </div>
+
+            <div className="calculadora-resultado">
+
+              <div className="resultado-resumen">
+                <span className="resultado-etiqueta">
+                  TU RESULTADO ORIENTATIVO
+                </span>
+
+                <div className="resultado-semanas">
+                  {semanasCalculadora.toLocaleString("es-MX")}
+                  <small>semanas cotizadas</small>
+                </div>
+              </div>
+
+              <div className="resultado-mensaje">
+                {semanasCalculadora >= 500 ? (
+                  <>
+                    <h3>
+                      Has alcanzado las 500 semanas de referencia
+                    </h3>
+
+                    <p>
+                      Tus semanas cumplen con el mínimo histórico de
+                      referencia de la Ley 73. Es necesario revisar tu
+                      régimen, edad, salario y demás requisitos.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <h3>
+                      Aún no alcanzas las 500 semanas de referencia
+                    </h3>
+
+                    <p>
+                      Te faltan{" "}
+                      {(500 - semanasCalculadora).toLocaleString("es-MX")}{" "}
+                      semanas para alcanzar esa referencia. Es importante
+                      revisar tu historial de cotización.
+                    </p>
+                  </>
+                )}
+
+                <p className="resultado-edad">
+                  {edadCalculadora >= 60
+                    ? `Tu edad seleccionada es de ${edadCalculadora} años. Podemos revisar qué opciones de retiro corresponden a tu situación.`
+                    : `Tu edad seleccionada es de ${edadCalculadora} años. Puedes comenzar a planear tu retiro con anticipación.`}
+                </p>
+              </div>
+
+              <Link to="/contacto" className="calculadora-boton">
+                Quiero revisar mi pensión
+                <ArrowRight size={20} />
+              </Link>
+
+            </div>
+          </div>
+
+          <p className="calculadora-aviso">
+            Esta herramienta es únicamente orientativa. No calcula el
+            monto de tu pensión ni garantiza que tengas derecho a ella.
+            El resultado real depende de tu régimen, semanas reconocidas,
+            salario base, edad y situación ante el IMSS. Las 500 semanas
+            son una referencia histórica de la Ley 73; los requisitos
+            pueden variar según tu régimen y año de cotización.
+          </p>
+        </div>
+      </section>
+
+      {/* SECCIÓN 1: TIPOS DE PENSIÓN */}
+
       <section className="seccion-pensiones">
         <div className="seccion-encabezado">
           <span className="seccion-etiqueta">
@@ -251,7 +486,178 @@ function Inicio() {
         </div>
       </section>
 
-      {/* SECCIÓN DE ORIENTACIÓN */}
+      {/* SECCIÓN 2: FORMULARIO DE CONTACTO INDEPENDIENTE */}
+
+      <section className="seccion-formulario-pension">
+        <div className="formulario-pension">
+
+          <div className="formulario-encabezado">
+            <span className="seccion-etiqueta">
+              ESTAMOS PARA ORIENTARTE
+            </span>
+
+            <h2>Cuéntanos un poco sobre ti</h2>
+
+            <p>
+              Déjanos tus datos y nos pondremos en contacto contigo
+              para orientarte sobre tu pensión.
+            </p>
+          </div>
+
+          <form onSubmit={enviarFormularioWhatsApp}>
+            <div className="formulario-grid">
+
+              <div className="formulario-campo">
+                <label htmlFor="nombre">Nombre completo *</label>
+
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="Escribe tu nombre completo"
+                  autoComplete="name"
+                  required
+                />
+              </div>
+
+              <div className="formulario-campo">
+                <label htmlFor="correo">Correo electrónico *</label>
+
+                <input
+                  type="email"
+                  id="correo"
+                  name="correo"
+                  placeholder="ejemplo@correo.com"
+                  autoComplete="email"
+                  required
+                />
+              </div>
+
+              <div className="formulario-campo">
+                <label htmlFor="horario">
+                  Hora exacta de preferencia para contactarte *
+                </label>
+
+                <input
+                  type="time"
+                  id="horario"
+                  name="horario"
+                  required
+                />
+              </div>
+
+              <div className="formulario-campo">
+                <label htmlFor="pension">
+                  ¿Qué tipo de pensión tienes o estás buscando? *
+                </label>
+
+                <select
+                  id="pension"
+                  name="pension"
+                  required
+                  defaultValue=""
+                >
+                  <option value="" disabled>
+                    Selecciona una opción
+                  </option>
+
+                  <option value="Pensión IMSS">
+                    Pensión IMSS
+                  </option>
+
+                  <option value="Pensión ISSSTE">
+                    Pensión ISSSTE
+                  </option>
+
+                  <option value="Pensión Bienestar">
+                    Pensión Bienestar
+                  </option>
+
+                  <option value="Pensión por viudez">
+                    Pensión por viudez
+                  </option>
+
+                  <option value="Pensión por incapacidad">
+                    Pensión por incapacidad
+                  </option>
+
+                  <option value="Todavía no lo sé">
+                    Todavía no lo sé
+                  </option>
+
+                  <option value="Otra">
+                    Otra
+                  </option>
+                </select>
+              </div>
+
+              <div className="formulario-campo formulario-comentario">
+                <label htmlFor="comentario">
+                  ¿Hay algo más que quieras comentarnos?
+                </label>
+
+                <textarea
+                  id="comentario"
+                  name="comentario"
+                  rows={4}
+                  placeholder="Escribe aquí tus dudas o cuéntanos un poco sobre tu situación..."
+                />
+              </div>
+
+            </div>
+
+            <button type="submit" className="formulario-boton">
+              <MessageCircle size={21} />
+              Enviar información por WhatsApp
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* SECCIÓN DE ASESORÍA */}
+
+      <section className="seccion-asesoria" id="asesoria">
+        <div className="asesoria-encabezado">
+          <span className="asesoria-etiqueta">
+            ASESORÍA
+          </span>
+
+          <h2>
+            Con las reglas nuevas, asesorarte vale más que nunca
+          </h2>
+
+          <p>
+            Un error en la fecha de baja, el salario o la modalidad
+            puede costarte miles de pesos al mes de por vida.
+            Te acompaño de principio a fin.
+          </p>
+        </div>
+
+        <div className="asesoria-lista">
+          {etapasAsesoria.map((item) => (
+            <article className="asesoria-paso" key={item.numero}>
+              <span className="asesoria-numero">
+                {item.numero}
+              </span>
+
+              <div className="asesoria-detalle">
+                <span className="asesoria-etapa">
+                  {item.etapa}
+                </span>
+
+                <h3>{item.titulo}</h3>
+
+                <p>{item.descripcion}</p>
+              </div>
+
+              <ArrowRight className="asesoria-flecha" size={25} />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ESTAMOS PARA ACOMPAÑARTE */}
+
       <section className="seccion-orientacion">
         <div className="orientacion-imagen">
           <img
@@ -286,59 +692,8 @@ function Inicio() {
         </div>
       </section>
 
-      {/* CÓMO PODEMOS AYUDARTE */}
-      <section className="seccion-pasos">
-        <div className="seccion-encabezado">
-          <span className="seccion-etiqueta">COMIENZA AQUÍ</span>
-
-          <h2>¿Cómo podemos orientarte?</h2>
-
-          <p>
-            Conoce cómo puedes comenzar a resolver tus dudas
-            sobre las opciones de pensión.
-          </p>
-        </div>
-
-        <div className="pasos-grid">
-          <article className="paso-card">
-            <span className="paso-numero">01</span>
-            <div className="paso-icono">
-              <FileText size={32} />
-            </div>
-            <h3>Conoce tus opciones</h3>
-            <p>
-              Consulta información general sobre IMSS,
-              ISSSTE y Pensión Bienestar.
-            </p>
-          </article>
-
-          <article className="paso-card">
-            <span className="paso-numero">02</span>
-            <div className="paso-icono">
-              <MessageCircle size={32} />
-            </div>
-            <h3>Solicita orientación</h3>
-            <p>
-              Comparte tus dudas y solicita que un asesor
-              se comunique contigo.
-            </p>
-          </article>
-
-          <article className="paso-card">
-            <span className="paso-numero">03</span>
-            <div className="paso-icono">
-              <CheckCircle2 size={32} />
-            </div>
-            <h3>Resuelve tus dudas</h3>
-            <p>
-              Recibe una explicación de las alternativas
-              que podrían corresponder a tu situación.
-            </p>
-          </article>
-        </div>
-      </section>
-
       {/* LLAMADO FINAL A LA ACCIÓN */}
+
       <section className="inicio-cta">
         <div className="cta-icono">
           <Clock size={42} />
@@ -365,6 +720,7 @@ function Inicio() {
           </button>
         </div>
       </section>
+
     </main>
   );
 }
