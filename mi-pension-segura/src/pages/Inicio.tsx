@@ -29,10 +29,10 @@ const slides = [
     alt: "Familia compartiendo un momento agradable."
   },
   {
-    etiqueta: "¿Eres pensionado o estas por retirarte? ",
-    titulo: "no importa si perteneces a ley 73 o ley 79.",
+    etiqueta: "Información clara para tu futuro",
+    titulo: "Prepara tu futuro con mayor tranquilidad.",
     descripcion:
-      "mereces conocer tus derechos y opciones para una pension digna.",
+      "Conoce los requisitos y los pasos que puedes seguir para comprender mejor tu proceso de pensión.",
     imagen: "/images/portada-2.jpg",
     alt: "Mujer adulta sonriendo."
   },

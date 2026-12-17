@@ -1,3 +1,4 @@
+
 /* ========================================
    CONFIGURACIÓN GENERAL DEL INICIO
 ======================================== */
@@ -26,7 +27,7 @@
 
 .hero {
   position: relative;
-  min-height: 680px;
+  min-height: clamp(520px, 65vw, 760px);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -43,24 +44,27 @@
 }
 
 .hero-imagen {
+  display: block;
   width: 100%;
   height: 100%;
-  min-height: 680px;
+  min-height: inherit;
   object-fit: cover;
-  object-position: center;
+  object-position: center center;
+  image-rendering: auto;
   animation: heroZoom 7s ease-in-out both;
 }
+
+/* FILTRO AZUL REDUCIDO */
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(15, 42, 61, 0.95) 0%,
-      rgba(15, 42, 61, 0.86) 45%,
-      rgba(15, 42, 61, 0.25) 100%
-    );
+  background: linear-gradient(
+    90deg,
+    rgba(15, 42, 61, 0.65) 0%,
+    rgba(15, 42, 61, 0.40) 45%,
+    rgba(15, 42, 61, 0.08) 100%
+  );
 }
 
 .hero-contenido {
@@ -160,34 +164,6 @@
 .hero-confianza svg {
   color: #e9e5aa;
   flex-shrink: 0;
-}
-
-/* ========================================
-   DECORACIONES DEL HERO
-======================================== */
-
-.hero-decoracion {
-  position: absolute;
-  border: 1px solid rgba(255,255,255,0.18);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.hero-circulo {
-  width: 320px;
-  height: 320px;
-  right: 8%;
-  top: 8%;
-  animation: flotar 8s ease-in-out infinite;
-}
-
-.hero-circulo-dos {
-  width: 130px;
-  height: 130px;
-  right: 25%;
-  bottom: 10%;
-  animation: flotar 6s ease-in-out infinite reverse;
 }
 
 /* ========================================
@@ -343,19 +319,23 @@
 
 .pension-imagen {
   width: 100%;
-  height: 245px;
+  height: clamp(190px, 22vw, 280px);
   overflow: hidden;
+  background: #E8F0ED;
 }
 
 .pension-imagen img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
   transition: transform 0.5s ease;
 }
 
 .pension-card:hover .pension-imagen img {
-  transform: scale(1.07);
+  transform: scale(1.04);
 }
 
 .pension-contenido {
@@ -406,16 +386,20 @@
 
 .orientacion-imagen {
   width: 100%;
-  height: 470px;
+  height: clamp(280px, 38vw, 500px);
   overflow: hidden;
   border-radius: 25px;
   box-shadow: 0 12px 35px rgba(24,59,86,0.13);
+  background: #E8F0ED;
 }
 
 .orientacion-imagen img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
 }
 
 .orientacion-contenido h2 {
@@ -522,8 +506,7 @@
 
 .inicio-cta {
   padding: 75px 8%;
-  background:
-    linear-gradient(120deg, #183B56, #28566B);
+  background: linear-gradient(120deg, #183B56, #28566B);
   color: #FFFFFF;
   display: flex;
   justify-content: space-between;
@@ -612,7 +595,7 @@
   }
 
   to {
-    transform: scale(1.09);
+    transform: scale(1.04);
   }
 }
 
@@ -625,16 +608,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes flotar {
-  0%, 100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-20px);
   }
 }
 
@@ -655,10 +628,6 @@
   .seccion-orientacion {
     gap: 40px;
     padding: 80px 6%;
-  }
-
-  .orientacion-imagen {
-    height: 400px;
   }
 
   .pasos-grid {
@@ -682,18 +651,19 @@
 @media (max-width: 768px) {
 
   .hero {
-    min-height: 700px;
+    min-height: 680px;
   }
 
   .hero-imagen {
-    min-height: 700px;
+    min-height: 680px;
+    object-position: center center;
   }
 
   .hero-overlay {
     background: linear-gradient(
       90deg,
-      rgba(15,42,61,0.95),
-      rgba(15,42,61,0.78)
+      rgba(15,42,61,0.65),
+      rgba(15,42,61,0.35)
     );
   }
 
@@ -730,11 +700,6 @@
   .hero-controles {
     left: 6%;
     bottom: 25px;
-  }
-
-  .hero-circulo {
-    width: 180px;
-    height: 180px;
   }
 
   .franja-confianza {
@@ -777,7 +742,7 @@
   }
 
   .orientacion-imagen {
-    height: 350px;
+    height: 340px;
   }
 
   .pasos-grid {
@@ -809,11 +774,12 @@
 @media (max-width: 480px) {
 
   .hero {
-    min-height: 730px;
+    min-height: 700px;
   }
 
   .hero-imagen {
-    min-height: 730px;
+    min-height: 700px;
+    object-position: center center;
   }
 
   .hero-contenido {
@@ -872,7 +838,7 @@
   }
 
   .pension-imagen {
-    height: 215px;
+    height: 220px;
   }
 
   .pension-contenido {
@@ -908,8 +874,7 @@
 @media (prefers-reduced-motion: reduce) {
 
   .hero-imagen,
-  .hero-contenido,
-  .hero-decoracion {
+  .hero-contenido {
     animation: none !important;
   }
 
@@ -921,4 +886,3 @@
   }
 
 }
-
