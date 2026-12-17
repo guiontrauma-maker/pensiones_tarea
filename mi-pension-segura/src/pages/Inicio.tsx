@@ -11,7 +11,6 @@ import {
   ShieldCheck,
   HeartHandshake,
   FileText,
-  Clock,
   Star
 } from "lucide-react";
 
@@ -158,23 +157,6 @@ function Inicio() {
 
   const siguiente = () => {
     setSlideActual((actual) => (actual + 1) % slides.length);
-  };
-
-  const abrirWhatsApp = () => {
-    if (!WHATSAPP_NUMBER) {
-      alert("El número de WhatsApp todavía no está configurado.");
-      return;
-    }
-
-    const mensaje = encodeURIComponent(
-      "Hola, me interesa recibir asesoría gratuita sobre mis opciones de pensión."
-    );
-
-    window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
   };
 
   // ENVÍO DEL FORMULARIO POR WHATSAPP
