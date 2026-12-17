@@ -20,10 +20,10 @@ const WHATSAPP_NUMBER = "";
 
 const slides = [
   {
-    etiqueta: "Estamos aquí para ayudarte",
-    titulo: "Tu pensión, tus derechos y tu tranquilidad.",
+    etiqueta: "Eres pensionado o estas por retirarte ?",
+    titulo: "no importa si eres ley 73 o ley 79.",
     descripcion:
-      "Conoce las opciones que existen para ti. Te ayudamos a comprender tu pensión de una manera sencilla y cercana.",
+      "mereces conocer tus derechos y opciones para una pension digna .",
     imagen: "/images/portada-1.jpg",
     alt: "Familia compartiendo un momento agradable."
   },
