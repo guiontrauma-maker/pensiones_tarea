@@ -11,7 +11,8 @@ import {
   ShieldCheck,
   HeartHandshake,
   FileText,
-  Clock
+  Clock,
+  Star
 } from "lucide-react";
 
 import "./Inicio.css";
@@ -97,6 +98,32 @@ const etapasAsesoria = [
     titulo: "Acompañamiento",
     descripcion:
       "Preparamos tus documentos y te guío hasta que recibes tu pensión."
+  }
+];
+
+// Opiniones ficticias de demostración.
+// Sustituye los nombres y testimonios por opiniones reales antes de publicar.
+const resenas = [
+  {
+    nombre: "María González",
+    iniciales: "MG",
+    fecha: "31 octubre 2026",
+    comentario:
+      "Me explicaron con claridad las dudas que tenía sobre mi pensión. La orientación fue amable y me ayudó a entender mejor qué pasos podía seguir."
+  },
+  {
+    nombre: "Mateo Hernandez",
+    iniciales: "MH",
+    fecha: "28 agosto 2026",
+    comentario:
+      "Recibí atención personalizada y resolvieron varias preguntas que tenía sobre mis semanas cotizadas. Agradezco que me explicaran todo de manera sencilla."
+  },
+  {
+    nombre: "Carmen López",
+    iniciales: "CL",
+    fecha: "02 marzo 2026 ",
+    comentario:
+      "La información fue clara y la atención muy cordial. Ahora tengo una mejor idea de qué documentos necesito revisar para mi trámite."
   }
 ];
 
@@ -486,131 +513,190 @@ Quedo pendiente. Gracias.
         </div>
       </section>
 
-      {/* SECCIÓN 2: FORMULARIO DE CONTACTO INDEPENDIENTE */}
+      {/* SECCIÓN 2: FORMULARIO Y OPINIONES */}
 
       <section className="seccion-formulario-pension">
-        <div className="formulario-pension">
+        <div className="formulario-layout">
 
-          <div className="formulario-encabezado">
-            <span className="seccion-etiqueta">
-              ESTAMOS PARA ORIENTARTE
-            </span>
+          {/* FORMULARIO DE CONTACTO */}
 
-            <h2>Cuéntanos un poco sobre ti</h2>
+          <div className="formulario-pension">
 
-            <p>
-              Déjanos tus datos y nos pondremos en contacto contigo
-              para orientarte sobre tu pensión.
-            </p>
-          </div>
+            <div className="formulario-encabezado">
+              <span className="seccion-etiqueta">
+                ESTAMOS PARA ORIENTARTE
+              </span>
 
-          <form onSubmit={enviarFormularioWhatsApp}>
-            <div className="formulario-grid">
+              <h2>Cuéntanos un poco sobre ti</h2>
 
-              <div className="formulario-campo">
-                <label htmlFor="nombre">Nombre completo *</label>
-
-                <input
-                  type="text"
-                  id="nombre"
-                  name="nombre"
-                  placeholder="Escribe tu nombre completo"
-                  autoComplete="name"
-                  required
-                />
-              </div>
-
-              <div className="formulario-campo">
-                <label htmlFor="correo">Correo electrónico *</label>
-
-                <input
-                  type="email"
-                  id="correo"
-                  name="correo"
-                  placeholder="ejemplo@correo.com"
-                  autoComplete="email"
-                  required
-                />
-              </div>
-
-              <div className="formulario-campo">
-                <label htmlFor="horario">
-                  Hora exacta de preferencia para contactarte *
-                </label>
-
-                <input
-                  type="time"
-                  id="horario"
-                  name="horario"
-                  required
-                />
-              </div>
-
-              <div className="formulario-campo">
-                <label htmlFor="pension">
-                  ¿Qué tipo de pensión tienes o estás buscando? *
-                </label>
-
-                <select
-                  id="pension"
-                  name="pension"
-                  required
-                  defaultValue=""
-                >
-                  <option value="" disabled>
-                    Selecciona una opción
-                  </option>
-
-                  <option value="Pensión IMSS">
-                    Pensión IMSS
-                  </option>
-
-                  <option value="Pensión ISSSTE">
-                    Pensión ISSSTE
-                  </option>
-
-                  <option value="Pensión Bienestar">
-                    Pensión Bienestar
-                  </option>
-
-                  <option value="Pensión por viudez">
-                    Pensión por viudez
-                  </option>
-
-                  <option value="Pensión por incapacidad">
-                    Pensión por incapacidad
-                  </option>
-
-                  <option value="Todavía no lo sé">
-                    Todavía no lo sé
-                  </option>
-
-                  <option value="Otra">
-                    Otra
-                  </option>
-                </select>
-              </div>
-
-              <div className="formulario-campo formulario-comentario">
-                <label htmlFor="comentario">
-                  ¿Hay algo más que quieras comentarnos?
-                </label>
-
-                <textarea
-                  id="comentario"
-                  name="comentario"
-                  rows={4}
-                  placeholder="Escribe aquí tus dudas o cuéntanos un poco sobre tu situación..."
-                />
-              </div>
-
+              <p>
+                Déjanos tus datos y nos pondremos en contacto contigo
+                para orientarte sobre tu pensión.
+              </p>
             </div>
 
-            <button type="submit" className="formulario-boton">
-              <MessageCircle size={21} />
-              Enviar información por WhatsApp
-            </button>
-          </form>
+            <form onSubmit={enviarFormularioWhatsApp}>
+              <div className="formulario-grid">
+
+                <div className="formulario-campo">
+                  <label htmlFor="nombre">Nombre completo *</label>
+
+                  <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Escribe tu nombre completo"
+                    autoComplete="name"
+                    required
+                  />
+                </div>
+
+                <div className="formulario-campo">
+                  <label htmlFor="correo">Correo electrónico *</label>
+
+                  <input
+                    type="email"
+                    id="correo"
+                    name="correo"
+                    placeholder="ejemplo@correo.com"
+                    autoComplete="email"
+                    required
+                  />
+                </div>
+
+                <div className="formulario-campo">
+                  <label htmlFor="horario">
+                    Hora exacta de preferencia para contactarte *
+                  </label>
+
+                  <input
+                    type="time"
+                    id="horario"
+                    name="horario"
+                    required
+                  />
+                </div>
+
+                <div className="formulario-campo">
+                  <label htmlFor="pension">
+                    ¿Qué tipo de pensión tienes o estás buscando? *
+                  </label>
+
+                  <select
+                    id="pension"
+                    name="pension"
+                    required
+                    defaultValue=""
+                  >
+                    <option value="" disabled>
+                      Selecciona una opción
+                    </option>
+
+                    <option value="Pensión IMSS">
+                      Pensión IMSS
+                    </option>
+
+                    <option value="Pensión ISSSTE">
+                      Pensión ISSSTE
+                    </option>
+
+                    <option value="Pensión Bienestar">
+                      Pensión Bienestar
+                    </option>
+
+                    <option value="Pensión por viudez">
+                      Pensión por viudez
+                    </option>
+
+                    <option value="Pensión por incapacidad">
+                      Pensión por incapacidad
+                    </option>
+
+                    <option value="Todavía no lo sé">
+                      Todavía no lo sé
+                    </option>
+
+                    <option value="Otra">
+                      Otra
+                    </option>
+                  </select>
+                </div>
+
+                <div className="formulario-campo formulario-comentario">
+                  <label htmlFor="comentario">
+                    ¿Hay algo más que quieras comentarnos?
+                  </label>
+
+                  <textarea
+                    id="comentario"
+                    name="comentario"
+                    rows={4}
+                    placeholder="Escribe aquí tus dudas o cuéntanos un poco sobre tu situación..."
+                  />
+                </div>
+
+              </div>
+
+              <button type="submit" className="formulario-boton">
+                <MessageCircle size={21} />
+                Enviar información por WhatsApp
+              </button>
+            </form>
+          </div>
+
+          {/* OPINIONES DE DEMOSTRACIÓN */}
+
+          <aside className="resenas-pension">
+            <div className="resenas-encabezado">
+              <span className="seccion-etiqueta">
+                EXPERIENCIAS
+              </span>
+
+              <h2>La tranquilidad de estar bien orientado</h2>
+
+              <p>
+                Conoce lo que algunas personas podrían compartir
+                sobre su experiencia de orientación.
+              </p>
+
+              <span className="resenas-aviso">
+                Un asesor se comunicara con usted
+              </span>
+            </div>
+
+            <div className="resenas-lista">
+              {resenas.map((resena) => (
+                <article className="resena-card" key={resena.iniciales}>
+                  <div className="resena-estrellas" aria-label="Cinco estrellas de ejemplo">
+                    {Array.from({ length: 5 }, (_, indice) => (
+                      <Star
+                        key={indice}
+                        size={17}
+                        fill="currentColor"
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+
+                  <p className="resena-comentario">
+                    “{resena.comentario}”
+                  </p>
+
+                  <div className="resena-persona">
+                    <div className="resena-avatar" aria-hidden="true">
+                      {resena.iniciales}
+                    </div>
+
+                    <div className="resena-datos">
+                      <strong>{resena.nombre}</strong>
+                      <span>{resena.fecha}</span>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </aside>
+
         </div>
       </section>
 
@@ -689,35 +775,6 @@ Quedo pendiente. Gracias.
             Explorar información
             <ArrowRight size={20} />
           </Link>
-        </div>
-      </section>
-
-      {/* LLAMADO FINAL A LA ACCIÓN */}
-
-      <section className="inicio-cta">
-        <div className="cta-icono">
-          <Clock size={42} />
-        </div>
-
-        <div className="cta-contenido">
-          <h2>Tu tranquilidad comienza con información clara.</h2>
-
-          <p>
-            Da el primer paso y conoce más sobre tus opciones
-            de pensión. Estamos aquí para orientarte.
-          </p>
-        </div>
-
-        <div className="cta-botones">
-          <Link to="/contacto" className="cta-boton">
-            Solicitar orientación
-            <ArrowRight size={20} />
-          </Link>
-
-          <button className="cta-whatsapp" onClick={abrirWhatsApp}>
-            <MessageCircle size={21} />
-            Asesoría gratis
-          </button>
         </div>
       </section>
 

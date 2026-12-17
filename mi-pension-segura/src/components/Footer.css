@@ -1,44 +1,135 @@
 
+/* ========================================
+   FOOTER GENERAL
+======================================== */
+
 .footer {
+  width: 100%;
+  box-sizing: border-box;
   background: #244B3A;
   color: #FFFFFF;
-  padding: 55px 6% 20px;
+  padding: 65px 4% 22px;
 }
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+======================================== */
 
 .footer-contenido {
-  max-width: 1300px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  gap: 45px;
-  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1550px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1.3fr 1.1fr 0.9fr 1.2fr;
+  gap: 55px;
+  align-items: start;
 }
 
-.footer h2 {
-  font-size: 28px;
-  color: #FFFFFF;
+/* ========================================
+   LOGO Y MARCA
+======================================== */
+
+.footer-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
+
+.footer-logo {
+  width: 155px;
+  height: 115px;
+  background: #FFFFFF;
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+}
+
+.footer-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.footer-marca h2 {
+  font-size: 27px;
+  color: #FFFFFF;
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+
+.footer-marca p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #E6E9DE;
+  margin: 0 0 9px;
+}
+
+/* ========================================
+   TITULOS
+======================================== */
 
 .footer h3 {
-  font-size: 20px;
   color: #E8B9BF;
+  font-size: 20px;
+  margin: 0 0 25px;
+  font-weight: 700;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.footer p,
-.footer-enlaces a {
-  font-size: 17px;
-  line-height: 1.8;
+/* ========================================
+   HORARIO
+======================================== */
+
+.footer-horario-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
 }
+
+.footer-horario-item span {
+  color: #D8E0D4;
+  font-size: 16px;
+}
+
+.footer-horario-item strong {
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.footer-nota {
+  color: #D8E0D4;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+/* ========================================
+   ENLACES
+======================================== */
 
 .footer-enlaces {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 15px;
 }
 
 .footer-enlaces a {
   color: #FFFFFF;
   text-decoration: none;
+  font-size: 16px;
+  width: fit-content;
   transition: color 0.2s ease;
 }
 
@@ -46,16 +137,138 @@
   color: #E8B9BF;
 }
 
-.footer-final {
-  max-width: 1300px;
-  margin: 35px auto 0;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255,255,255,.2);
-  text-align: center;
+/* ========================================
+   CONTACTO
+======================================== */
+
+.footer-contacto p {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  color: #E6E9DE;
+  font-size: 16px;
+  line-height: 1.7;
+
+  margin: 0 0 20px;
 }
 
-@media (max-width: 600px) {
+.footer-contacto p svg {
+  flex-shrink: 0;
+  color: #E8B9BF;
+  margin-top: 3px;
+}
+
+/* ========================================
+   FRANJA INFERIOR
+======================================== */
+
+.footer-final {
+  width: 100%;
+  max-width: 1550px;
+  margin: 55px auto 0;
+  padding-top: 23px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-final p {
+  color: #D8E0D4;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.footer-legales {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-legales a,
+.footer-legales span {
+  color: #D8E0D4;
+  font-size: 14px;
+}
+
+.footer-legales a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-legales a:hover {
+  color: #E8B9BF;
+}
+
+/* ========================================
+   PANTALLAS MEDIANAS
+======================================== */
+
+@media (max-width: 1100px) {
+  .footer {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
   .footer-contenido {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px 55px;
+  }
+}
+
+/* ========================================
+   CELULARES
+======================================== */
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 45px 7% 22px;
+  }
+
+  .footer-contenido {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .footer-logo {
+    width: 135px;
+    height: 100px;
+  }
+
+  .footer-marca h2 {
+    font-size: 25px;
+  }
+
+  .footer h3 {
+    font-size: 19px;
+    margin-bottom: 18px;
+  }
+
+  .footer-final {
+    margin-top: 38px;
     flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .footer-legales {
+    gap: 7px;
+  }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer a {
+    transition: none;
   }
 }
