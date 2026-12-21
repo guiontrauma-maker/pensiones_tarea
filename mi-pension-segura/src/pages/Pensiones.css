@@ -1,0 +1,1492 @@
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+.pensiones-page {
+  width: 100%;
+  overflow: hidden;
+  background: #f8f6f4;
+  color: #244B3A;
+  font-family: inherit;
+}
+
+.pensiones-page * {
+  box-sizing: border-box;
+}
+
+.pensiones-page img {
+  max-width: 100%;
+}
+
+.pensiones-page a {
+  text-decoration: none;
+}
+
+.pensiones-page button {
+  font: inherit;
+}
+
+.seccion-pensiones {
+  width: 100%;
+  padding: 105px 7%;
+}
+
+.seccion-etiqueta {
+  display: inline-block;
+  color: #8C3545;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+/* =========================================
+   01. NUEVO HERO: TRES CAMINOS
+========================================= */
+
+.pensiones-hero {
+  min-height: 650px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 85px 8% 35px;
+  background: #fffffe;
+  color: #244B3A;
+}
+
+.pensiones-hero-decoracion {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-numero-gigante {
+  position: absolute;
+  right: -25px;
+  top: -155px;
+  color: rgba(36, 75, 58, 0.045);
+  font-size: clamp(350px, 48vw, 680px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -35px;
+  user-select: none;
+}
+
+.hero-circulo-decorativo {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  right: -180px;
+  bottom: -300px;
+  border: 1px solid rgba(140, 53, 69, 0.22);
+  border-radius: 50%;
+}
+
+.hero-linea-decorativa {
+  position: absolute;
+  width: 1px;
+  height: 130%;
+  right: 48%;
+  top: -15%;
+  transform: rotate(24deg);
+  background: rgba(36, 75, 58, 0.09);
+}
+
+.pensiones-hero-contenido {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: 75px;
+  position: relative;
+  z-index: 1;
+}
+
+.pensiones-hero-texto {
+  max-width: 690px;
+}
+
+.pensiones-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #8C3545;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 28px;
+}
+
+.etiqueta-punto {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  background: #8C3545;
+  border-radius: 50%;
+}
+
+.pensiones-hero h1 {
+  color: #244B3A;
+  font-size: clamp(49px, 5.5vw, 76px);
+  line-height: 1.06;
+  letter-spacing: -3px;
+  font-weight: 800;
+  margin: 0 0 27px;
+}
+
+.pensiones-hero h1 span {
+  color: #8C3545;
+}
+
+.pensiones-hero-descripcion {
+  max-width: 590px;
+  color: #59665E;
+  font-size: 21px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.hero-enlace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 57px;
+  margin-top: 34px;
+  padding: 15px 25px;
+  border: 2px solid #244B3A;
+  border-radius: 5px;
+  background: #244B3A;
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 800;
+  transition: background 0.25s ease, color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.hero-enlace:hover {
+  background: transparent;
+  color: #244B3A;
+  transform: translateY(-3px);
+}
+
+/* Bloques de las tres opciones */
+
+.pensiones-hero-opciones {
+  width: 100%;
+  max-width: 510px;
+  justify-self: end;
+  padding: 27px 30px;
+  background: #FFFFFF;
+  border: 1px solid rgba(36, 75, 58, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 18px 55px rgba(36, 75, 58, 0.09);
+}
+
+.hero-opciones-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #E6E9DE;
+  color: #59665E;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.hero-opciones-encabezado span:last-child {
+  color: #8C3545;
+  white-space: nowrap;
+}
+
+.hero-opcion {
+  min-height: 104px;
+  display: grid;
+  grid-template-columns: 53px minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 5px;
+  border-bottom: 1px solid #E6E9DE;
+  color: #244B3A;
+  transition: padding 0.25s ease, color 0.25s ease;
+}
+
+.hero-opcion:hover {
+  padding-left: 13px;
+  color: #8C3545;
+}
+
+.hero-opcion-numero {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E6E9DE;
+  border-radius: 50%;
+  color: #244B3A;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.hero-opcion-issste .hero-opcion-numero {
+  background: #F3EDE5;
+  color: #8C3545;
+}
+
+.hero-opcion-bienestar .hero-opcion-numero {
+  background: #F4E5E7;
+  color: #8C3545;
+}
+
+.hero-opcion-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-opcion-contenido strong {
+  color: #244B3A;
+  font-size: 23px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.hero-opcion-contenido small {
+  color: #59665E;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.hero-opcion > svg {
+  color: #8C3545;
+  transition: transform 0.25s ease;
+}
+
+.hero-opcion:hover > svg {
+  transform: translateX(5px);
+}
+
+.hero-opciones-pie {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 21px;
+  color: #59665E;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hero-opciones-pie svg {
+  flex-shrink: 0;
+  color: #527A5B;
+}
+
+.pensiones-hero-pie {
+  width: 100%;
+  max-width: 1320px;
+  margin: 60px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  color: #59665E;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-pie-separador {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #8C3545;
+}
+
+/* =========================================
+   02. ENCUENTRA INFORMACIÓN PARA TI
+========================================= */
+
+.encuentra-pension {
+  background: #fffdfa;
+}
+
+.encuentra-encabezado {
+  max-width: 880px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.encuentra-encabezado h2 {
+  color: #244B3A;
+  font-size: clamp(36px, 4vw, 49px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  margin: 0 0 20px;
+}
+
+.encuentra-encabezado p {
+  color: #59665E;
+  font-size: 20px;
+  line-height: 1.8;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.pensiones-grid {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.pension-card {
+  min-width: 0;
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 9px 28px rgba(36, 75, 58, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pension-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 38px rgba(36, 75, 58, 0.13);
+}
+
+.pension-card-imagen {
+  height: 245px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  padding: 23px;
+}
+
+.pension-card-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.pension-card:hover .pension-card-imagen img {
+  transform: scale(1.045);
+}
+
+.pension-card-numero {
+  position: absolute;
+  top: 17px;
+  left: 19px;
+  width: 41px;
+  height: 41px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #244B3A;
+  color: #FFFFFF;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.pension-card-contenido {
+  padding: 30px 29px 32px;
+}
+
+.pension-card-subtitulo {
+  display: block;
+  color: #8C3545;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.pension-card-contenido h3 {
+  color: #244B3A;
+  font-size: 31px;
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 10px 0 15px;
+}
+
+.pension-card-contenido p {
+  min-height: 120px;
+  color: #59665E;
+  font-size: 18px;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.pension-card-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  color: #244B3A;
+  font-size: 17px;
+  font-weight: 800;
+  transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.pension-card-enlace:hover {
+  gap: 18px;
+  color: #8C3545;
+}
+
+/* =========================================
+   03. DIFERENCIAS ENTRE OPCIONES
+========================================= */
+
+.diferencias-pension {
+  background: #FFFFFF;
+}
+
+.diferencias-encabezado {
+  max-width: 1320px;
+  margin: 0 auto 55px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: end;
+  gap: 75px;
+}
+
+.diferencias-encabezado h2 {
+  color: #244B3A;
+  font-size: clamp(40px, 4.5vw, 61px);
+  line-height: 1.13;
+  letter-spacing: -2px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.diferencias-encabezado h2 span {
+  color: #8C3545;
+}
+
+.diferencias-encabezado > p {
+  color: #59665E;
+  font-size: 20px;
+  line-height: 1.85;
+  margin: 0 0 5px;
+}
+
+.diferencias-lista {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.diferencia-item {
+  display: grid;
+  grid-template-columns: 50px 170px minmax(0, 1fr) 55px;
+  align-items: center;
+  gap: 30px;
+  min-height: 230px;
+  padding: 32px 35px;
+  background: #F3EDE5;
+  border-radius: 10px;
+  scroll-margin-top: 110px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.diferencia-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 9px 25px rgba(36, 75, 58, 0.08);
+}
+
+.diferencia-numero {
+  align-self: start;
+  padding-top: 6px;
+  color: #8C3545;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.diferencia-logo {
+  width: 100%;
+  height: 130px;
+  padding: 12px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diferencia-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.diferencia-contenido > span {
+  color: #8C3545;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.diferencia-contenido h3 {
+  color: #244B3A;
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 8px 0 11px;
+  font-weight: 800;
+}
+
+.diferencia-contenido p {
+  color: #59665E;
+  font-size: 18px;
+  line-height: 1.75;
+  margin: 0 0 10px;
+}
+
+.diferencia-contenido small {
+  color: #244B3A;
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+.diferencia-enlace {
+  width: 49px;
+  height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #244B3A;
+  color: #FFFFFF;
+  border-radius: 50%;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.diferencia-enlace:hover {
+  background: #8C3545;
+  transform: translateX(4px);
+}
+
+.diferencias-nota {
+  max-width: 1320px;
+  margin: 27px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #59665E;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.diferencias-nota svg {
+  flex-shrink: 0;
+  color: #527A5B;
+}
+
+/* =========================================
+   04. CONCEPTOS IMPORTANTES
+========================================= */
+
+.conceptos-pension {
+  background: #E6E9DE;
+}
+
+.conceptos-encabezado {
+  max-width: 1320px;
+  margin: 0 auto 50px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: end;
+  gap: 75px;
+}
+
+.conceptos-encabezado h2 {
+  color: #244B3A;
+  font-size: clamp(40px, 4.5vw, 60px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin: 0;
+}
+
+.conceptos-encabezado h2 span {
+  color: #8C3545;
+}
+
+.conceptos-encabezado > p {
+  color: #59665E;
+  font-size: 20px;
+  line-height: 1.85;
+  margin: 0 0 5px;
+}
+
+.conceptos-grid {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.concepto-card {
+  min-height: 315px;
+  padding: 29px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.concepto-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(36, 75, 58, 0.09);
+}
+
+.concepto-verde {
+  background: #244B3A;
+  color: #FFFFFF;
+}
+
+.concepto-vino {
+  background: #8C3545;
+  color: #FFFFFF;
+}
+
+.concepto-crema {
+  background: #F3EDE5;
+  color: #244B3A;
+}
+
+.concepto-card-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.concepto-card-superior span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  opacity: 0.85;
+}
+
+.concepto-card h3 {
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 800;
+  margin: 0 0 15px;
+}
+
+.concepto-card p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0 0 24px;
+  opacity: 0.92;
+}
+
+.concepto-card-pie {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  opacity: 0.85;
+}
+
+/* =========================================
+   05. ANTES DE TOMAR UNA DECISIÓN
+========================================= */
+
+.preparacion-pension {
+  background: #f3f5f1;
+}
+
+.preparacion-encabezado {
+  max-width: 950px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.preparacion-encabezado h2 {
+  color: #244B3A;
+  font-size: clamp(38px, 4.2vw, 56px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin: 0 0 19px;
+}
+
+.preparacion-encabezado p {
+  max-width: 800px;
+  margin: 0 auto;
+  color: #59665E;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.preparacion-contenido {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  align-items: stretch;
+  gap: 35px;
+}
+
+.preparacion-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.preparacion-paso {
+  min-height: 145px;
+  padding: 25px;
+  display: grid;
+  grid-template-columns: 48px 55px minmax(0, 1fr) 25px;
+  align-items: center;
+  gap: 20px;
+  background: #FFFFFF;
+  border-radius: 9px;
+  box-shadow: 0 5px 18px rgba(36, 75, 58, 0.045);
+}
+
+.preparacion-paso-numero {
+  color: #8C3545;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.preparacion-paso-icono {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E6E9DE;
+  color: #244B3A;
+  border-radius: 50%;
+}
+
+.preparacion-paso-texto h3 {
+  color: #244B3A;
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+
+.preparacion-paso-texto p {
+  color: #59665E;
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.preparacion-check {
+  color: #527A5B;
+}
+
+.preparacion-panel {
+  min-height: 100%;
+  padding: 40px 34px;
+  background: #244B3A;
+  color: #FFFFFF;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.preparacion-panel-icono {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: #D5AD68;
+  border-radius: 50%;
+  margin-bottom: 28px;
+}
+
+.preparacion-panel > span {
+  color: #D5AD68;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.preparacion-panel h3 {
+  color: #FFFFFF;
+  font-size: 30px;
+  line-height: 1.3;
+  margin: 0 0 18px;
+  font-weight: 800;
+}
+
+.preparacion-panel p {
+  color: #E6E9DE;
+  font-size: 18px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.preparacion-panel-pie {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 30px;
+  color: #D5AD68;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+  .seccion-pensiones {
+    padding: 85px 5%;
+  }
+
+  .pensiones-hero {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .pensiones-hero-contenido {
+    gap: 35px;
+    grid-template-columns: 1fr 0.9fr;
+  }
+
+  .pensiones-hero h1 {
+    font-size: clamp(45px, 5.5vw, 62px);
+  }
+
+  .pensiones-hero-descripcion {
+    font-size: 19px;
+  }
+
+  .pensiones-hero-opciones {
+    padding: 23px;
+  }
+
+  .hero-opcion {
+    min-height: 92px;
+  }
+
+  .hero-opcion-contenido strong {
+    font-size: 21px;
+  }
+
+  .pensiones-grid {
+    gap: 18px;
+  }
+
+  .pension-card-imagen {
+    height: 210px;
+  }
+
+  .pension-card-contenido {
+    padding: 24px;
+  }
+
+  .pension-card-contenido h3 {
+    font-size: 27px;
+  }
+
+  .pension-card-contenido p {
+    font-size: 17px;
+  }
+
+  .diferencia-item {
+    grid-template-columns: 35px 135px minmax(0, 1fr) 48px;
+    gap: 20px;
+    padding: 27px;
+  }
+
+  .diferencia-contenido p {
+    font-size: 17px;
+  }
+
+  .conceptos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .concepto-card {
+    min-height: 280px;
+  }
+
+  .preparacion-contenido {
+    grid-template-columns: 1fr 0.75fr;
+    gap: 22px;
+  }
+
+  .preparacion-paso {
+    grid-template-columns: 40px 48px minmax(0, 1fr) 22px;
+    gap: 13px;
+    padding: 20px;
+  }
+
+  .preparacion-paso-texto h3 {
+    font-size: 20px;
+  }
+
+  .preparacion-paso-texto p {
+    font-size: 16px;
+  }
+
+  .preparacion-panel {
+    padding: 32px 25px;
+  }
+}
+
+/* =========================================
+   TABLET PEQUEÑA Y CELULAR GRANDE
+========================================= */
+
+@media (max-width: 760px) {
+  .pensiones-hero {
+    min-height: auto;
+    padding: 75px 6% 30px;
+  }
+
+  .pensiones-hero-contenido {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .pensiones-hero-texto {
+    max-width: 100%;
+  }
+
+  .pensiones-hero h1 {
+    font-size: clamp(47px, 9vw, 65px);
+    letter-spacing: -2px;
+  }
+
+  .pensiones-hero-descripcion {
+    font-size: 19px;
+    line-height: 1.75;
+  }
+
+  .pensiones-hero-opciones {
+    max-width: 100%;
+    justify-self: stretch;
+  }
+
+  .hero-numero-gigante {
+    right: -50px;
+    top: -80px;
+    font-size: 420px;
+  }
+
+  .hero-linea-decorativa {
+    right: 10%;
+  }
+
+  .pensiones-hero-pie {
+    margin-top: 40px;
+    flex-wrap: wrap;
+    gap: 11px;
+    font-size: 10px;
+  }
+
+  .seccion-pensiones {
+    padding: 75px 6%;
+  }
+
+  .encuentra-encabezado {
+    margin-bottom: 38px;
+  }
+
+  .encuentra-encabezado h2 {
+    font-size: 38px;
+  }
+
+  .encuentra-encabezado p {
+    font-size: 18px;
+  }
+
+  .pensiones-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    gap: 25px;
+  }
+
+  .pension-card-imagen {
+    height: 250px;
+  }
+
+  .pension-card-contenido {
+    padding: 27px;
+  }
+
+  .pension-card-contenido p {
+    min-height: 0;
+    font-size: 18px;
+  }
+
+  .pension-card-subtitulo {
+    min-height: 0;
+  }
+
+  .diferencias-encabezado,
+  .conceptos-encabezado {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 38px;
+  }
+
+  .diferencias-encabezado h2,
+  .conceptos-encabezado h2 {
+    font-size: 43px;
+  }
+
+  .diferencias-encabezado > p,
+  .conceptos-encabezado > p {
+    font-size: 18px;
+  }
+
+  .diferencia-item {
+    grid-template-columns: 42px 1fr 48px;
+    gap: 15px;
+    padding: 23px;
+  }
+
+  .diferencia-numero {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .diferencia-logo {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    max-width: 160px;
+    height: 100px;
+    justify-self: start;
+  }
+
+  .diferencia-contenido {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .diferencia-enlace {
+    grid-column: 3;
+    grid-row: 1;
+    width: 43px;
+    height: 43px;
+  }
+
+  .diferencia-contenido h3 {
+    font-size: 29px;
+  }
+
+  .diferencia-contenido p {
+    font-size: 17px;
+  }
+
+  .diferencia-contenido small {
+    font-size: 15px;
+  }
+
+  .diferencias-nota {
+    align-items: flex-start;
+    font-size: 15px;
+  }
+
+  .conceptos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .concepto-card {
+    min-height: 290px;
+    padding: 22px;
+  }
+
+  .concepto-card h3 {
+    font-size: 23px;
+  }
+
+  .concepto-card p {
+    font-size: 17px;
+  }
+
+  .preparacion-encabezado h2 {
+    font-size: 40px;
+  }
+
+  .preparacion-encabezado p {
+    font-size: 18px;
+  }
+
+  .preparacion-contenido {
+    grid-template-columns: 1fr;
+  }
+
+  .preparacion-panel {
+    min-height: 330px;
+  }
+
+  .preparacion-panel-pie {
+    margin-top: 30px;
+  }
+}
+
+/* =========================================
+   CELULAR
+========================================= */
+
+@media (max-width: 480px) {
+  .pensiones-hero {
+    padding: 60px 22px 28px;
+  }
+
+  .pensiones-etiqueta {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    margin-bottom: 22px;
+  }
+
+  .pensiones-hero h1 {
+    font-size: clamp(40px, 11vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -1.8px;
+  }
+
+  .pensiones-hero-descripcion {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .hero-enlace {
+    width: 100%;
+    min-height: 55px;
+    margin-top: 27px;
+    font-size: 16px;
+  }
+
+  .pensiones-hero-opciones {
+    padding: 19px;
+  }
+
+  .hero-opciones-encabezado {
+    font-size: 9px;
+    letter-spacing: 0.9px;
+  }
+
+  .hero-opcion {
+    min-height: 82px;
+    grid-template-columns: 42px minmax(0, 1fr) 23px;
+    gap: 11px;
+  }
+
+  .hero-opcion-numero {
+    width: 39px;
+    height: 39px;
+    font-size: 15px;
+  }
+
+  .hero-opcion-contenido strong {
+    font-size: 19px;
+  }
+
+  .hero-opcion-contenido small {
+    font-size: 12px;
+  }
+
+  .hero-opciones-pie {
+    align-items: flex-start;
+    font-size: 13px;
+  }
+
+  .hero-numero-gigante {
+    top: -15px;
+    right: -55px;
+    font-size: 310px;
+    letter-spacing: -20px;
+  }
+
+  .pensiones-hero-pie {
+    margin-top: 32px;
+    font-size: 9px;
+    letter-spacing: 0.8px;
+    gap: 8px;
+  }
+
+  .seccion-pensiones {
+    padding: 65px 21px;
+  }
+
+  .seccion-etiqueta {
+    font-size: 11px;
+    letter-spacing: 1.3px;
+    margin-bottom: 13px;
+  }
+
+  .encuentra-encabezado {
+    margin-bottom: 30px;
+  }
+
+  .encuentra-encabezado h2 {
+    font-size: 33px;
+    line-height: 1.2;
+  }
+
+  .encuentra-encabezado p {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .pensiones-grid {
+    gap: 20px;
+  }
+
+  .pension-card-imagen {
+    height: 215px;
+    padding: 18px;
+  }
+
+  .pension-card-contenido {
+    padding: 23px;
+  }
+
+  .pension-card-subtitulo {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .pension-card-contenido h3 {
+    font-size: 28px;
+  }
+
+  .pension-card-contenido p {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .pension-card-enlace {
+    font-size: 16px;
+  }
+
+  .diferencias-encabezado,
+  .conceptos-encabezado {
+    gap: 17px;
+  }
+
+  .diferencias-encabezado h2,
+  .conceptos-encabezado h2 {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .diferencias-encabezado > p,
+  .conceptos-encabezado > p {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .diferencias-lista {
+    gap: 15px;
+  }
+
+  .diferencia-item {
+    grid-template-columns: 32px minmax(0, 1fr) 42px;
+    gap: 12px;
+    padding: 20px 17px;
+  }
+
+  .diferencia-numero {
+    font-size: 20px;
+  }
+
+  .diferencia-logo {
+    max-width: 140px;
+    height: 85px;
+    padding: 9px;
+  }
+
+  .diferencia-enlace {
+    width: 39px;
+    height: 39px;
+  }
+
+  .diferencia-enlace svg {
+    width: 19px;
+  }
+
+  .diferencia-contenido h3 {
+    font-size: 26px;
+  }
+
+  .diferencia-contenido p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .diferencia-contenido small {
+    font-size: 14px;
+  }
+
+  .diferencias-nota {
+    font-size: 14px;
+  }
+
+  .conceptos-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .concepto-card {
+    min-height: 245px;
+    padding: 24px;
+  }
+
+  .concepto-card-superior {
+    margin-bottom: 25px;
+  }
+
+  .concepto-card h3 {
+    font-size: 25px;
+  }
+
+  .concepto-card p {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .preparacion-encabezado {
+    margin-bottom: 35px;
+  }
+
+  .preparacion-encabezado h2 {
+    font-size: 35px;
+    letter-spacing: -0.8px;
+  }
+
+  .preparacion-encabezado p {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .preparacion-lista {
+    gap: 12px;
+  }
+
+  .preparacion-paso {
+    grid-template-columns: 36px 1fr 22px;
+    gap: 12px;
+    padding: 20px 17px;
+  }
+
+  .preparacion-paso-numero {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 21px;
+  }
+
+  .preparacion-paso-icono {
+    grid-column: 2;
+    grid-row: 1;
+    width: 44px;
+    height: 44px;
+  }
+
+  .preparacion-paso-icono svg {
+    width: 22px;
+  }
+
+  .preparacion-paso-texto {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .preparacion-paso-texto h3 {
+    font-size: 20px;
+  }
+
+  .preparacion-paso-texto p {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .preparacion-check {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .preparacion-panel {
+    padding: 30px 24px;
+    min-height: 0;
+  }
+
+  .preparacion-panel h3 {
+    font-size: 27px;
+  }
+
+  .preparacion-panel p {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .preparacion-panel-pie {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   ACCESIBILIDAD Y MOVIMIENTO
+========================================= */
+
+.pensiones-page a:focus-visible,
+.pensiones-page button:focus-visible {
+  outline: 3px solid #D5AD68;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pensiones-page *,
+  .pensiones-page *::before,
+  .pensiones-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

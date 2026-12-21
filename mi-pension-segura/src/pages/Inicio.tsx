@@ -9,8 +9,6 @@ import {
   Pause,
   Play,
   ShieldCheck,
-  HeartHandshake,
-  FileText,
   Star
 } from "lucide-react";
 
@@ -20,13 +18,14 @@ const WHATSAPP_NUMBER = "";
 
 const slides = [
   {
-    etiqueta: "Eres pensionado o estas por retirarte ?",
-    titulo: "no importa si eres ley 73 o ley 79.",
+    etiqueta: "No importa si eres Ley 73 o Ley 97",
+    titulo: "¿Eres pensionado o estás por retirarte?",
     descripcion:
-      "mereces conocer tus derechos y opciones para una pension digna .",
+      "Mereces conocer tus derechos y opciones para una pensión digna.",
     imagen: "/images/portada-1.jpg",
     alt: "Familia compartiendo un momento agradable."
   },
+
   {
     etiqueta: "Información clara para tu futuro",
     titulo: "Prepara tu futuro con mayor tranquilidad.",
@@ -36,10 +35,10 @@ const slides = [
     alt: "Mujer adulta sonriendo."
   },
   {
-    etiqueta: "Orientación humana y personalizada",
-    titulo: "No tienes que resolver tus dudas a solas.",
+    etiqueta: "¿Tienes problemas con tu pensión?",
+    titulo: "No importa cuánto tiempo haya pasado.",
     descripcion:
-      "Estamos aquí para orientarte y ayudarte a conocer las alternativas que podrían corresponder a tu situación.",
+      "Te brindamos apoyo y orientación para revisar problemas pendientes o situaciones antiguas relacionadas con tu pensión.",
     imagen: "/images/portada-3.jpg",
     alt: "Personas adultas compartiendo y conversando."
   }
@@ -75,7 +74,7 @@ const etapasAsesoria = [
     etapa: "DIAGNÓSTICO",
     titulo: "Revisión de semanas",
     descripcion:
-      "Analizo tu reporte, tu régimen, tu fecha de baja y tu conservación de derechos."
+      "Analizamos tu reporte, tu régimen, tu fecha de baja y tu conservación de derechos."
   },
   {
     numero: "02",
@@ -96,12 +95,10 @@ const etapasAsesoria = [
     etapa: "TRÁMITE",
     titulo: "Acompañamiento",
     descripcion:
-      "Preparamos tus documentos y te guío hasta que recibes tu pensión."
+      "Preparamos tus documentos y te guíamos hasta que recibes tu pensión."
   }
 ];
 
-// Opiniones ficticias de demostración.
-// Sustituye los nombres y testimonios por opiniones reales antes de publicar.
 const resenas = [
   {
     nombre: "María González",
@@ -120,7 +117,7 @@ const resenas = [
   {
     nombre: "Carmen López",
     iniciales: "CL",
-    fecha: "02 marzo 2026 ",
+    fecha: "02 marzo 2026",
     comentario:
       "La información fue clara y la atención muy cordial. Ahora tengo una mejor idea de qué documentos necesito revisar para mi trámite."
   }
@@ -184,6 +181,7 @@ function Inicio() {
     const [horas, minutos] = horario.split(":").map(Number);
     const periodo = horas >= 12 ? "p. m." : "a. m.";
     const horaFormato12 = horas % 12 || 12;
+
     const horarioFormateado =
       `${horaFormato12}:${String(minutos).padStart(2, "0")} ${periodo}`;
 
@@ -221,6 +219,7 @@ Quedo pendiente. Gracias.
             alt={slide.alt}
             className="hero-imagen"
           />
+
           <div className="hero-overlay"></div>
         </div>
 
@@ -278,22 +277,51 @@ Quedo pendiente. Gracias.
         </div>
       </section>
 
-      {/* FRANJA DE CONFIANZA */}
+      {/* FRANJA DE INSTITUCIONES */}
 
-      <section className="franja-confianza">
-        <div className="confianza-elemento">
-          <ShieldCheck size={30} />
-          <span>Información clara</span>
+      <section
+        className="franja-confianza"
+        aria-label="Instituciones de referencia"
+      >
+        <div className="confianza-encabezado">
+          <span>AFILIADOS</span>
         </div>
 
-        <div className="confianza-elemento">
-          <HeartHandshake size={30} />
-          <span>Orientación personalizada</span>
-        </div>
+        <div className="confianza-instituciones">
+          <div className="confianza-institucion">
+            <div className="confianza-logo-contenedor">
+              <img
+                src="/images/logo-gobierno-mexico.png"
+                alt="Logotipo del Gobierno de México"
+                className="confianza-logo"
+                loading="lazy"
+              />
+            </div>
 
-        <div className="confianza-elemento">
-          <FileText size={30} />
-          <span>Conoce tus opciones</span>
+            <span className="confianza-nombre">
+              Gobierno de México
+            </span>
+          </div>
+
+          <div
+            className="confianza-separador"
+            aria-hidden="true"
+          ></div>
+
+          <div className="confianza-institucion">
+            <div className="confianza-logo-contenedor">
+              <img
+                src="/images/logo-condusef.png"
+                alt="Logotipo de CONDUSEF"
+                className="confianza-logo"
+                loading="lazy"
+              />
+            </div>
+
+            <span className="confianza-nombre">
+              CONDUSEF
+            </span>
+          </div>
         </div>
       </section>
 
@@ -452,7 +480,7 @@ Quedo pendiente. Gracias.
         </div>
       </section>
 
-      {/* SECCIÓN 1: TIPOS DE PENSIÓN */}
+      {/* TIPOS DE PENSIÓN */}
 
       <section className="seccion-pensiones">
         <div className="seccion-encabezado">
@@ -472,7 +500,13 @@ Quedo pendiente. Gracias.
         <div className="pensiones-grid">
           {pensiones.map((pension) => (
             <article className="pension-card" key={pension.nombre}>
-              <div className="pension-imagen">
+              <div
+                className={`pension-imagen ${
+                  pension.nombre === "Pensión Bienestar"
+                    ? "pension-imagen-bienestar"
+                    : ""
+                }`}
+              >
                 <img
                   src={pension.imagen}
                   alt={pension.alt}
@@ -495,12 +529,10 @@ Quedo pendiente. Gracias.
         </div>
       </section>
 
-      {/* SECCIÓN 2: FORMULARIO Y OPINIONES */}
+      {/* FORMULARIO Y OPINIONES */}
 
       <section className="seccion-formulario-pension">
         <div className="formulario-layout">
-
-          {/* FORMULARIO DE CONTACTO */}
 
           <div className="formulario-pension">
 
@@ -637,19 +669,22 @@ Quedo pendiente. Gracias.
               <h2>La tranquilidad de estar bien orientado</h2>
 
               <p>
-                Conoce lo que algunas personas podrían compartir
+                Conoce lo que las personas comparten sobre nuestro servicio 
                 sobre su experiencia de orientación.
               </p>
 
               <span className="resenas-aviso">
-                Un asesor se comunicara con usted
+                Un asesor se comunicará con usted
               </span>
             </div>
 
             <div className="resenas-lista">
               {resenas.map((resena) => (
                 <article className="resena-card" key={resena.iniciales}>
-                  <div className="resena-estrellas" aria-label="Cinco estrellas de ejemplo">
+                  <div
+                    className="resena-estrellas"
+                    aria-label="Cinco estrellas de ejemplo"
+                  >
                     {Array.from({ length: 5 }, (_, indice) => (
                       <Star
                         key={indice}

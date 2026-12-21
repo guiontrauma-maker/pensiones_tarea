@@ -35,7 +35,7 @@ function Header() {
     { nombre: "Tipos de pensión", ruta: "/pensiones" },
     { nombre: "Requisitos", ruta: "/requisitos" },
     { nombre: "Preguntas frecuentes", ruta: "/preguntas" },
-    { nombre: "Contacto", ruta: "/contacto" },
+  
   ];
 
   return (
@@ -52,7 +52,9 @@ function Header() {
 
           <span className="marca-texto">
             <strong>RESPALDO PLENO</strong>
-            <small>pensiones integrales y acompañamiento en tu jubilación</small>
+            <small>
+              pensiones integrales y acompañamiento en tu jubilación
+            </small>
           </span>
         </NavLink>
 
@@ -61,11 +63,15 @@ function Header() {
           onClick={() => setMenuAbierto(!menuAbierto)}
           aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={menuAbierto}
+          aria-controls="navegacion-principal"
         >
           {menuAbierto ? <X /> : <Menu />}
         </button>
 
-        <nav className={`navegacion ${menuAbierto ? "abierta" : ""}`}>
+        <nav
+          id="navegacion-principal"
+          className={`navegacion ${menuAbierto ? "abierta" : ""}`}
+        >
           {enlaces.map((enlace) => (
             <NavLink
               key={enlace.ruta}

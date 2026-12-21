@@ -76,7 +76,7 @@
 ======================================== */
 
 .footer h3 {
-  color: #E8B9BF;
+  color: #e9e9e9;
   font-size: 20px;
   margin: 0 0 25px;
   font-weight: 700;
@@ -134,7 +134,7 @@
 }
 
 .footer-enlaces a:hover {
-  color: #E8B9BF;
+  color: #bd3648;
 }
 
 /* ========================================
@@ -155,7 +155,7 @@
 
 .footer-contacto p svg {
   flex-shrink: 0;
-  color: #E8B9BF;
+  color: #f1eaeb;
   margin-top: 3px;
 }
 
@@ -204,7 +204,7 @@
 }
 
 .footer-legales a:hover {
-  color: #E8B9BF;
+  color: #aa4754;
 }
 
 /* ========================================

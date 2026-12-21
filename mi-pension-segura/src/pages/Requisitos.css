@@ -1,0 +1,955 @@
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+.requisitos-page {
+  width: 100%;
+  overflow: hidden;
+  background: #FFFFFF;
+  color: #193D2C;
+  font-family: inherit;
+}
+
+.requisitos-page * {
+  box-sizing: border-box;
+}
+
+.requisitos-page a {
+  text-decoration: none;
+}
+
+.requisitos-contenedor {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 55px 5.5% 85px;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.requisitos-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr);
+  align-items: end;
+  gap: 65px;
+  padding: 15px 0 45px;
+}
+
+.requisitos-etiqueta,
+.requisitos-kicker {
+  display: inline-block;
+  color: #C00032;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  line-height: 1.5;
+}
+
+.requisitos-intro h1 {
+  max-width: 850px;
+  margin: 15px 0 18px;
+  color: #193D2C;
+  font-size: clamp(2.5rem, 4.2vw, 4.3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+}
+
+.requisitos-intro-texto > p {
+  max-width: 850px;
+  margin: 0;
+  color: #46564C;
+  font-size: 1.18rem;
+  line-height: 1.8;
+}
+
+.requisitos-intro-nota {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 25px;
+  background: #244B3A;
+  border-radius: 14px;
+}
+
+.requisitos-intro-nota svg,
+.requisitos-intro-nota p {
+  color: #FFFFFF;
+}
+
+.requisitos-intro-nota svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.requisitos-intro-nota p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   NAVEGACIÓN INTERNA
+========================================= */
+
+.requisitos-navegacion {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 22px 0;
+  margin-bottom: 55px;
+  border-top: 1px solid #D8E2D1;
+  border-bottom: 1px solid #D8E2D1;
+}
+
+.requisitos-navegacion a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+  padding: 10px 22px;
+  border-radius: 30px;
+  background: #244B3A;
+  color: #FFFFFF;
+  font-size: 0.98rem;
+  font-weight: 700;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.requisitos-navegacion a:hover {
+  background: #C00032;
+  color: #FFFFFF;
+}
+
+/* =========================================
+   SECCIONES
+========================================= */
+
+.requisitos-seccion {
+  width: 100%;
+  margin-bottom: 85px;
+  scroll-margin-top: 35px;
+}
+
+.requisitos-seccion-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 35px;
+  margin-bottom: 35px;
+}
+
+.requisitos-seccion-encabezado > div:first-child {
+  max-width: 1050px;
+}
+
+.requisitos-seccion-encabezado h2 {
+  margin: 12px 0 15px;
+  color: #193D2C;
+  font-size: clamp(2rem, 3.1vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+}
+
+.requisitos-seccion-encabezado p {
+  max-width: 900px;
+  margin: 0;
+  color: #46564C;
+  font-size: 1.12rem;
+  line-height: 1.8;
+}
+
+.requisitos-sello {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 20px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.requisitos-sello.verde {
+  background: #244B3A;
+  color: #FFFFFF;
+}
+
+.requisitos-sello.rojo {
+  background: #C00032;
+  color: #FFFFFF;
+}
+
+/* =========================================
+   TARJETAS DE REGÍMENES IMSS
+========================================= */
+
+.requisitos-imss-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.requisito-regimen {
+  min-width: 0;
+  padding: 34px;
+  border-radius: 16px;
+  scroll-margin-top: 35px;
+}
+
+.requisito-regimen-verde {
+  background: #244B3A;
+  color: #FFFFFF;
+}
+
+.requisito-regimen-rojo {
+  background: #C00032;
+  color: #FFFFFF;
+}
+
+.regimen-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.regimen-etiqueta {
+  display: block;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.regimen-cabecera h3 {
+  margin: 8px 0 0;
+  color: #FFFFFF;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.requisito-regimen-rojo .regimen-cabecera h3 {
+  color: #FFFFFF;
+}
+
+.regimen-fecha {
+  display: inline-flex;
+  padding: 9px 13px;
+  border-radius: 30px;
+  background: #FFFFFF;
+  color: #193D2C;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.regimen-descripcion {
+  margin: 0 0 25px;
+  color: #FFFFFF;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.regimen-datos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.regimen-dato {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 105px;
+  padding: 15px 12px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  text-align: center;
+}
+
+.regimen-dato span {
+  margin-bottom: 8px;
+  color: #46564C;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.regimen-dato strong {
+  color: #244B3A;
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.requisito-regimen-rojo .regimen-dato strong {
+  color: #C00032;
+}
+
+.requisito-regimen h4 {
+  margin: 0 0 18px;
+  color: #FFFFFF;
+  font-size: 1.25rem;
+}
+
+/* =========================================
+   LISTAS DE REQUISITOS
+========================================= */
+
+.requisitos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.requisito-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #394A40;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.requisito-regimen .requisito-item,
+.issste-bloque .requisito-item {
+  color: #FFFFFF;
+}
+
+.requisito-check {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #193D2C;
+}
+
+.requisito-regimen-rojo .requisito-check {
+  color: #C00032;
+}
+
+/* =========================================
+   ACLARACIONES
+========================================= */
+
+.regimen-aclaracion {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+.regimen-aclaracion svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #C00032;
+}
+
+.regimen-aclaracion p {
+  margin: 0;
+  color: #46564C;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+/* =========================================
+   DOCUMENTOS IMSS
+========================================= */
+
+.requisitos-documentos {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  margin-top: 25px;
+  padding: 30px 34px;
+  border: 1px solid #D8E2D1;
+  border-radius: 14px;
+  background: #FFFFFF;
+}
+
+.documentos-icono {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  background: #244B3A;
+  color: #FFFFFF;
+}
+
+.documentos-texto h3 {
+  margin: 0 0 10px;
+  color: #193D2C;
+  font-size: 1.35rem;
+}
+
+.documentos-texto p {
+  margin: 0 0 15px;
+  color: #46564C;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.documentos-texto a,
+.requisitos-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #C00032;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.documentos-texto a:hover,
+.requisitos-enlace:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   ISSSTE
+========================================= */
+
+.requisitos-issste {
+  padding: 42px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid #D8E2D1;
+}
+
+.issste-bloques {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.issste-bloque {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 30px;
+  border-radius: 14px;
+}
+
+.issste-bloque-verde {
+  background: #244B3A;
+}
+
+.issste-bloque-rojo {
+  background: #C00032;
+}
+
+.issste-bloque-titulo {
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.issste-bloque-titulo h3 {
+  margin: 10px 0 12px;
+  color: #FFFFFF;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.issste-bloque-rojo .issste-bloque-titulo h3 {
+  color: #FFFFFF;
+}
+
+.issste-bloque-titulo p {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.issste-bloque-contenido {
+  padding-top: 25px;
+}
+
+.issste-bloque-contenido h4 {
+  color: #FFFFFF;
+}
+
+.issste-requisitos-destacados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.issste-requisitos-destacados > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 105px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+.issste-requisitos-destacados strong {
+  color: #244B3A;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.issste-bloque-rojo .issste-requisitos-destacados strong {
+  color: #C00032;
+}
+
+.issste-requisitos-destacados span {
+  margin-top: 7px;
+  color: #46564C;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.issste-nota {
+  margin: 0 0 20px;
+  color: #FFFFFF;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.issste-bloque-contenido .requisitos-lista {
+  margin-bottom: 25px;
+}
+
+.requisitos-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 25px;
+  padding: 22px 25px;
+  border-radius: 12px;
+  background: #d4ccb5;
+}
+
+.requisitos-aviso svg {
+  flex-shrink: 0;
+  color: #FFFFFF;
+}
+
+.requisitos-aviso p {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   PENSIÓN BIENESTAR
+========================================= */
+
+.requisitos-bienestar {
+  padding: 42px;
+  border-radius: 16px;
+  background: #d8d2c0;
+}
+
+.bienestar-contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 25px;
+}
+
+.bienestar-condiciones,
+.bienestar-documentos {
+  min-width: 0;
+  padding: 30px;
+  border-radius: 13px;
+  background: #FFFFFF;
+}
+
+.bienestar-condiciones h3,
+.bienestar-documentos h3 {
+  margin: 0 0 22px;
+  color: #193D2C;
+  font-size: 1.5rem;
+}
+
+.bienestar-nota {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #C00032;
+}
+
+.bienestar-nota svg {
+  flex-shrink: 0;
+  color: #FFFFFF;
+}
+
+.bienestar-nota p {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.bienestar-documentos-encabezado {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.bienestar-documentos-encabezado > svg {
+  flex-shrink: 0;
+  color: #C00032;
+}
+
+.bienestar-documentos-encabezado h3 {
+  margin: 0 0 5px;
+}
+
+.bienestar-documentos-encabezado p {
+  margin: 0;
+  color: #46564C;
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   CIERRE INFORMATIVO
+========================================= */
+
+.requisitos-final {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 30px 35px;
+  border-radius: 14px;
+  background: #C00032;
+}
+
+.requisitos-final-icono {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #C00032;
+}
+
+.requisitos-final h2 {
+  margin: 0 0 10px;
+  color: #FFFFFF;
+  font-size: 1.45rem;
+}
+
+.requisitos-final p {
+  max-width: 1100px;
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+  .requisitos-contenedor {
+    padding: 45px 4% 70px;
+  }
+
+  .requisitos-intro {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .requisitos-intro-nota {
+    max-width: 650px;
+  }
+
+  .requisitos-seccion-encabezado {
+    flex-direction: column;
+  }
+
+  .requisitos-sello {
+    align-self: flex-start;
+  }
+
+  .requisitos-imss-grid,
+  .issste-bloques {
+    grid-template-columns: 1fr;
+  }
+
+  .bienestar-contenido {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   CELULAR
+========================================= */
+
+@media (max-width: 650px) {
+  .requisitos-contenedor {
+    padding: 32px 5% 55px;
+  }
+
+  .requisitos-intro {
+    padding-top: 5px;
+    padding-bottom: 30px;
+    gap: 20px;
+  }
+
+  .requisitos-intro h1 {
+    margin: 12px 0;
+    font-size: 2.25rem;
+    letter-spacing: -0.8px;
+  }
+
+  .requisitos-intro-texto > p {
+    font-size: 1.03rem;
+    line-height: 1.7;
+  }
+
+  .requisitos-intro-nota {
+    padding: 19px;
+  }
+
+  .requisitos-intro-nota p {
+    font-size: 0.95rem;
+  }
+
+  .requisitos-navegacion {
+    gap: 9px;
+    margin-bottom: 40px;
+    padding: 17px 0;
+  }
+
+  .requisitos-navegacion a {
+    min-height: 42px;
+    padding: 9px 15px;
+    font-size: 0.88rem;
+  }
+
+  .requisitos-seccion {
+    margin-bottom: 55px;
+  }
+
+  .requisitos-seccion-encabezado {
+    gap: 20px;
+    margin-bottom: 25px;
+  }
+
+  .requisitos-seccion-encabezado h2 {
+    font-size: 1.9rem;
+  }
+
+  .requisitos-seccion-encabezado p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .requisitos-kicker {
+    font-size: 0.72rem;
+  }
+
+  .requisitos-sello {
+    padding: 13px 16px;
+    font-size: 0.88rem;
+  }
+
+  .requisito-regimen {
+    padding: 23px 19px;
+  }
+
+  .regimen-cabecera h3 {
+    font-size: 1.75rem;
+  }
+
+  .regimen-fecha {
+    font-size: 0.77rem;
+  }
+
+  .regimen-descripcion {
+    font-size: 0.96rem;
+  }
+
+  .regimen-datos {
+    gap: 7px;
+  }
+
+  .regimen-dato {
+    min-height: 90px;
+    padding: 10px 6px;
+  }
+
+  .regimen-dato span {
+    font-size: 0.72rem;
+  }
+
+  .regimen-dato strong {
+    font-size: 1.25rem;
+  }
+
+  .requisito-regimen h4,
+  .issste-bloque h4 {
+    font-size: 1.15rem;
+  }
+
+  .requisito-item {
+    gap: 9px;
+    font-size: 0.93rem;
+  }
+
+  .regimen-aclaracion {
+    padding: 15px;
+  }
+
+  .regimen-aclaracion p {
+    font-size: 0.87rem;
+  }
+
+  .requisitos-documentos {
+    gap: 14px;
+    padding: 22px 18px;
+  }
+
+  .documentos-icono {
+    width: 43px;
+    height: 43px;
+  }
+
+  .documentos-texto h3 {
+    font-size: 1.15rem;
+  }
+
+  .documentos-texto p {
+    font-size: 0.92rem;
+  }
+
+  .documentos-texto a,
+  .requisitos-enlace {
+    font-size: 0.9rem;
+  }
+
+  .requisitos-issste,
+  .requisitos-bienestar {
+    padding: 23px 17px;
+  }
+
+  .issste-bloque {
+    padding: 22px 18px;
+  }
+
+  .issste-bloque-titulo h3 {
+    font-size: 1.65rem;
+  }
+
+  .issste-bloque-titulo p {
+    font-size: 0.94rem;
+  }
+
+  .issste-requisitos-destacados {
+    gap: 8px;
+  }
+
+  .issste-requisitos-destacados > div {
+    min-height: 100px;
+    padding: 13px 10px;
+  }
+
+  .issste-requisitos-destacados strong {
+    font-size: 1.4rem;
+  }
+
+  .issste-requisitos-destacados span {
+    font-size: 0.82rem;
+  }
+
+  .issste-nota {
+    font-size: 0.9rem;
+  }
+
+  .requisitos-aviso {
+    padding: 18px;
+  }
+
+  .requisitos-aviso p {
+    font-size: 0.92rem;
+  }
+
+  .bienestar-condiciones,
+  .bienestar-documentos {
+    padding: 22px 18px;
+  }
+
+  .bienestar-condiciones h3,
+  .bienestar-documentos h3 {
+    font-size: 1.3rem;
+  }
+
+  .bienestar-documentos-encabezado {
+    gap: 10px;
+  }
+
+  .bienestar-nota {
+    padding: 15px;
+  }
+
+  .requisitos-final {
+    gap: 13px;
+    padding: 22px 18px;
+  }
+
+  .requisitos-final-icono {
+    width: 43px;
+    height: 43px;
+  }
+
+  .requisitos-final h2 {
+    font-size: 1.2rem;
+  }
+
+  .requisitos-final p {
+    font-size: 0.92rem;
+  }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+.requisitos-page a:focus-visible {
+  outline: 3px solid #C00032;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .requisitos-page *,
+  .requisitos-page *::before,
+  .requisitos-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
