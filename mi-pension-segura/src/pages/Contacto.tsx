@@ -6,7 +6,6 @@ import {
   Phone,
   CalendarDays,
   Ban,
-  AlertTriangle,
   ChevronLeft,
   ChevronRight,
   CheckCircle2,

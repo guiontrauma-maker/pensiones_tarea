@@ -7,10 +7,8 @@ import {
   FileText,
   Eye,
   Database,
-  Mail,
   AlertCircle,
   ArrowRight,
-  CheckCircle2,
 } from "lucide-react";
 
 import "./AvisoPrivacidad.css";
