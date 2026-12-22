@@ -1,4 +1,4 @@
-
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   ShieldCheck,
@@ -16,6 +16,14 @@ import {
 import "./AvisoPrivacidad.css";
 
 function AvisoPrivacidad() {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "auto",
+    });
+  }, []);
+
   return (
     <div className="aviso-page">
 
@@ -99,182 +107,7 @@ function AvisoPrivacidad() {
           </div>
         </div>
 
-        <section className="aviso-seccion" id="responsable">
-          <div className="aviso-seccion-icono">
-            <UserRound size={29} />
-          </div>
-
-          <div className="aviso-seccion-texto">
-            <span className="aviso-numero">RESPONSABLE</span>
-            <h2>¿Quién es responsable de tu información?</h2>
-
-            <p>
-              respaldo pleno es un proyecto independiente creado
-              con fines informativos y de orientación sobre temas
-              relacionados con las pensiones.
-            </p>
-
-            <p>
-              Antes de publicar este sitio y recopilar datos personales
-              de visitantes reales, deberá incorporarse la identidad
-              completa de la persona o entidad responsable del
-              tratamiento de la información, así como un domicilio
-              y un medio de contacto válido.
-            </p>
-
-            <div className="aviso-dato-pendiente">
-              <strong>Información pendiente para la publicación:</strong>
-              <ul>
-                <li>Nombre completo o razón social del responsable.</li>
-                <li>Domicilio o dirección de contacto.</li>
-                <li>Correo electrónico para solicitudes de privacidad.</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section className="aviso-seccion" id="datos">
-          <div className="aviso-seccion-icono">
-            <Database size={29} />
-          </div>
-
-          <div className="aviso-seccion-texto">
-            <span className="aviso-numero">INFORMACIÓN SOLICITADA</span>
-            <h2>¿Qué datos personales podemos solicitar?</h2>
-
-            <p>
-              Cuando una persona utiliza el formulario de contacto
-              para solicitar orientación, el sitio contempla los
-              siguientes campos:
-            </p>
-
-            <div className="aviso-datos-grid">
-              <div className="aviso-dato-card">
-                <UserRound size={23} />
-                <strong>Nombre</strong>
-                <span>
-                  Para identificar a la persona que solicita información.
-                </span>
-              </div>
-
-              <div className="aviso-dato-card">
-                <Mail size={23} />
-                <strong>Correo electrónico</strong>
-                <span>
-                  Para facilitar la comunicación y el seguimiento.
-                </span>
-              </div>
-
-              <div className="aviso-dato-card">
-                <FileText size={23} />
-                <strong>Tipo de pensión</strong>
-                <span>
-                  Para conocer el tema sobre el que necesita orientación.
-                </span>
-              </div>
-
-              <div className="aviso-dato-card">
-                <Eye size={23} />
-                <strong>Horario de contacto</strong>
-                <span>
-                  Para conocer la hora que prefiere para recibir comunicación.
-                </span>
-              </div>
-
-              <div className="aviso-dato-card aviso-dato-completo">
-                <FileText size={23} />
-                <strong>Comentario o mensaje</strong>
-                <span>
-                  Para que pueda explicar brevemente su duda o el motivo
-                  de su solicitud.
-                </span>
-              </div>
-            </div>
-
-            <p className="aviso-nota">
-              La información anterior corresponde a los campos
-              contemplados en el formulario. Su recopilación y
-              tratamiento deberán ajustarse a las funciones que
-              realmente estén habilitadas en el sitio.
-            </p>
-          </div>
-        </section>
-
-        <section className="aviso-seccion" id="finalidades">
-          <div className="aviso-seccion-icono">
-            <CheckCircle2 size={29} />
-          </div>
-
-          <div className="aviso-seccion-texto">
-            <span className="aviso-numero">FINALIDAD</span>
-            <h2>¿Para qué se utilizaría tu información?</h2>
-
-            <p>
-              Los datos proporcionados mediante el formulario
-              podrían utilizarse para las siguientes finalidades:
-            </p>
-
-            <ul className="aviso-lista">
-              <li>
-                <CheckCircle2 size={20} />
-                Atender solicitudes de información y orientación.
-              </li>
-
-              <li>
-                <CheckCircle2 size={20} />
-                Identificar el tema de pensión sobre el que se solicita ayuda.
-              </li>
-
-              <li>
-                <CheckCircle2 size={20} />
-                Establecer comunicación de acuerdo con el medio y horario indicado.
-              </li>
-
-              <li>
-                <CheckCircle2 size={20} />
-                Dar seguimiento a las dudas o comentarios recibidos.
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <section
-          className="aviso-seccion aviso-seccion-especial"
-          id="datos-sensibles"
-        >
-          <div className="aviso-seccion-icono">
-            <LockKeyhole size={29} />
-          </div>
-
-          <div className="aviso-seccion-texto">
-            <span className="aviso-numero">RECOMENDACIONES DE SEGURIDAD</span>
-            <h2>¿Qué información no debes compartir?</h2>
-
-            <p>
-              Para proteger tu identidad y tu seguridad, evita incluir
-              información que no sea necesaria para explicar tu duda.
-            </p>
-
-            <div className="aviso-no-compartir">
-              <span>Evita compartir:</span>
-
-              <ul>
-                <li>Contraseñas o códigos de acceso.</li>
-                <li>Datos de tarjetas o cuentas bancarias.</li>
-                <li>Número de Seguridad Social (NSS).</li>
-                <li>CURP u otros identificadores personales.</li>
-                <li>Fotografías de identificaciones oficiales.</li>
-                <li>Expedientes médicos o documentos privados.</li>
-              </ul>
-            </div>
-
-            <p>
-              Si necesitas orientación sobre algún trámite, procura
-              proporcionar únicamente la información indispensable
-              para explicar tu consulta.
-            </p>
-          </div>
-        </section>
+      
 
         <section className="aviso-seccion" id="transferencia">
           <div className="aviso-seccion-icono">
@@ -291,13 +124,7 @@ function AvisoPrivacidad() {
               reales de funcionamiento del proyecto.
             </p>
 
-            <p>
-              Antes de poner en funcionamiento los formularios y los
-              mecanismos de contacto, se deberá verificar si los datos
-              se envían a servicios externos, como plataformas de
-              mensajería, correo electrónico o almacenamiento.
-            </p>
-
+          
             <p>
               Cualquier comunicación de datos a terceros deberá
               realizarse conforme a la legislación aplicable y a las
@@ -337,7 +164,7 @@ function AvisoPrivacidad() {
 
           <div className="aviso-seccion-texto">
             <span className="aviso-numero">TUS DERECHOS</span>
-            <h2>Conoce tus derechos ARCO</h2>
+            <h2>Conoce tus derechos </h2>
 
             <p>
               Conforme a la legislación mexicana aplicable en materia
@@ -377,12 +204,7 @@ function AvisoPrivacidad() {
               ejercer tus derechos.
             </p>
 
-            <div className="aviso-dato-pendiente">
-              <strong>Importante:</strong>
-              Antes de publicar el sitio, debe habilitarse un medio
-              de contacto y un procedimiento para recibir y atender
-              estas solicitudes.
-            </div>
+        
           </div>
         </section>
 

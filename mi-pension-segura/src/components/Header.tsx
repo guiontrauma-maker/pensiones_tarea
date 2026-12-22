@@ -31,12 +31,12 @@ function Header() {
   };
 
   const enlaces = [
-    { nombre: "Inicio", ruta: "/" },
-    { nombre: "Tipos de pensión", ruta: "/pensiones" },
-    { nombre: "Requisitos", ruta: "/requisitos" },
-    { nombre: "Preguntas frecuentes", ruta: "/preguntas" },
-  
-  ];
+  { nombre: "Inicio", ruta: "/" },
+  { nombre: "Tipos de pensión", ruta: "/pensiones" },
+  { nombre: "Requisitos", ruta: "/requisitos" },
+  { nombre: "Preguntas frecuentes", ruta: "/preguntas" },
+  { nombre: "Contacto", ruta: "/contacto" },
+];
 
   return (
     <header className="header">

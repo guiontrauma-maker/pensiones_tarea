@@ -7,7 +7,7 @@
   width: 100%;
   overflow: hidden;
   background: #FFFFFF;
-  color: #244B3A;
+  color: #394A40;
   font-family: inherit;
 }
 
@@ -31,7 +31,7 @@
   grid-template-columns: 1.3fr 0.7fr;
   align-items: center;
   gap: 60px;
-  background: #244B3A;
+  background: #315B43;
   color: #FFFFFF;
 }
 
@@ -44,7 +44,7 @@
   align-items: center;
   gap: 11px;
   margin-bottom: 25px;
-  color: #FFFFFF;
+  color: #E9DCCB;
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -60,7 +60,7 @@
 
 .terminos-encabezado h1 span {
   display: block;
-  color: #FFFFFF;
+  color: #E9DCCB;
 }
 
 .terminos-encabezado-texto > p {
@@ -76,7 +76,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #FFFFFF;
+  color: #E7E8DE;
   font-size: 15px;
   font-weight: 600;
 }
@@ -99,6 +99,7 @@
   justify-content: center;
   border: 2px solid rgba(255, 255, 255, 0.7);
   border-radius: 50%;
+  color: #E9DCCB;
 }
 
 .terminos-icono-circulo > svg:last-child {
@@ -109,7 +110,7 @@
   width: 75px;
   height: 75px;
   border-radius: 50%;
-  background: #C00032;
+  background: #A13F50;
   color: #FFFFFF;
 }
 
@@ -129,25 +130,26 @@
   display: flex;
   align-items: center;
   gap: 23px;
-  background: #C00032;
-  color: #FFFFFF;
+  background: #E9DCCB;
+  color: #315B43;
 }
 
 .terminos-aviso > svg {
   flex-shrink: 0;
+  color: #A13F50;
 }
 
 .terminos-aviso strong {
   display: block;
   margin-bottom: 7px;
-  color: #FFFFFF;
+  color: #315B43;
   font-size: 21px;
 }
 
 .terminos-aviso p {
   max-width: 1200px;
   margin: 0;
-  color: #FFFFFF;
+  color: #394A40;
   font-size: 17px;
   line-height: 1.7;
 }
@@ -175,17 +177,17 @@
   position: sticky;
   top: 30px;
   padding: 30px 25px;
-  border: 1px solid #DCE3DC;
-  border-top: 6px solid #244B3A;
+  border: 1px solid #D7C3AA;
+  border-top: 6px solid #315B43;
   border-radius: 8px;
-  background: #FFFFFF;
+  background: #F5EFE7;
 }
 
 .terminos-indice-titulo {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #244B3A;
+  color: #315B43;
 }
 
 .terminos-indice-titulo h2 {
@@ -214,7 +216,7 @@
   justify-content: space-between;
   gap: 12px;
   border-radius: 5px;
-  color: #244B3A;
+  color: #315B43;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.4;
@@ -222,12 +224,17 @@
 }
 
 .terminos-indice nav a:hover {
-  background: #244B3A;
+  background: #315B43;
   color: #FFFFFF;
 }
 
 .terminos-indice nav a svg {
   flex-shrink: 0;
+  color: #A13F50;
+}
+
+.terminos-indice nav a:hover svg {
+  color: #FFFFFF;
 }
 
 /* =========================================
@@ -248,9 +255,13 @@
   grid-template-columns: 58px minmax(0, 1fr);
   align-items: start;
   gap: 23px;
-  border: 1px solid #E0E6E0;
+  border: 1px solid #D7C3AA;
   border-radius: 8px;
   background: #FFFFFF;
+}
+
+.terminos-articulo:nth-child(even) {
+  background: #F5EFE7;
 }
 
 .terminos-articulo-icono {
@@ -260,13 +271,17 @@
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: #244B3A;
+  background: #315B43;
   color: #FFFFFF;
+}
+
+.terminos-articulo:nth-child(even) .terminos-articulo-icono {
+  background: #55745A;
 }
 
 .terminos-articulo-texto h2 {
   margin: 4px 0 19px;
-  color: #244B3A;
+  color: #315B43;
   font-size: 25px;
   line-height: 1.35;
 }
@@ -296,7 +311,7 @@
 }
 
 .terminos-articulo-texto li::marker {
-  color: #C00032;
+  color: #A13F50;
 }
 
 /* =========================================
@@ -311,8 +326,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 40px;
-  background: #C00032;
+  background: #e2d6c7;
   color: #FFFFFF;
+  border-top: 7px solid #d6e2da;
 }
 
 .terminos-cierre > div {
@@ -320,7 +336,7 @@
 }
 
 .terminos-cierre > div > span {
-  color: #FFFFFF;
+  color: #E9DCCB;
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -350,8 +366,8 @@
   gap: 13px;
   flex-shrink: 0;
   border-radius: 6px;
-  background: #FFFFFF;
-  color: #244B3A;
+  background: #ffffff;
+  color: #315B43;
   font-size: 17px;
   font-weight: 800;
   transition: transform 0.2s ease, background 0.2s ease;
@@ -359,7 +375,7 @@
 
 .terminos-boton:hover {
   transform: translateY(-3px);
-  background: #E6E9DE;
+  background: #E7E8DE;
 }
 
 /* =========================================
@@ -521,7 +537,7 @@
 ========================================= */
 
 .terminos-page a:focus-visible {
-  outline: 3px solid #C00032;
+  outline: 3px solid #A13F50;
   outline-offset: 4px;
 }
 

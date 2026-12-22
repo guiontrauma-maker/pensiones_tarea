@@ -1,0 +1,827 @@
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+.contacto-page {
+  width: 100%;
+  padding: 15px 0 35px;
+  background: #FFFFFF;
+  color: #394A40;
+  font-family: inherit;
+}
+
+.contacto-page * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.contacto-hero {
+  width: calc(100% - 50px);
+  max-width: 1320px;
+  min-height: 135px;
+  margin: 0 auto 20px;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  border: 4px solid #E9DCCB;
+  border-radius: 25px;
+  background: #315B43;
+  color: #FFFFFF;
+}
+
+.contacto-hero-iconos {
+  width: 135px;
+  min-width: 135px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #DCEBDD;
+}
+
+.contacto-hero-linea {
+  width: 3px;
+  height: 85px;
+  flex-shrink: 0;
+  background: #E9DCCB;
+}
+
+.contacto-hero-texto {
+  flex: 1;
+}
+
+.contacto-hero-texto h1 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: clamp(27px, 3.1vw, 42px);
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.contacto-hero-texto p {
+  margin: 8px 0 0;
+  color: #F5EFE7;
+  font-size: clamp(15px, 1.7vw, 22px);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* =========================================
+   CUESTIONARIO
+========================================= */
+
+.contacto-cuestionario {
+  width: calc(100% - 50px);
+  max-width: 1320px;
+  margin: 0 auto 25px;
+  padding: 20px;
+  border: 1px solid #D7C3AA;
+  border-radius: 15px;
+  background: #F5EFE7;
+}
+
+/* PROGRESO */
+
+.contacto-progreso {
+  margin-bottom: 18px;
+}
+
+.contacto-progreso-texto {
+  margin-bottom: 9px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #315B43;
+  font-size: 14px;
+}
+
+.contacto-progreso-texto strong {
+  font-weight: 900;
+}
+
+.contacto-progreso-fondo {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #DCEBDD;
+}
+
+.contacto-progreso-avance {
+  height: 100%;
+  border-radius: 20px;
+  background: #A13F50;
+  transition: width 0.3s ease;
+}
+
+/* TÍTULO DE ETAPA */
+
+.contacto-etapa-titulo {
+  min-height: 48px;
+  margin-bottom: 16px;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 9px 9px 0 0;
+  background: #315B43;
+  color: #FFFFFF;
+}
+
+.contacto-etapa-titulo span {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #DCEBDD;
+  color: #315B43;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.contacto-etapa-titulo h2 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 900;
+}
+
+/* PANEL */
+
+.contacto-panel {
+  padding: 18px;
+  border: 1px solid #D7C3AA;
+  border-radius: 0 0 10px 10px;
+  background: #FFFFFF;
+}
+
+/* =========================================
+   DATOS PERSONALES
+========================================= */
+
+.contacto-datos-grid {
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+}
+
+.contacto-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #315B43;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.contacto-campo input {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid #D7C3AA;
+  border-radius: 6px;
+  background: #FFFEFC;
+  color: #394A40;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.contacto-campo input:focus,
+.contacto-otro:focus {
+  outline: 3px solid rgba(161, 63, 80, 0.15);
+  border-color: #A13F50;
+}
+
+/* =========================================
+   PREGUNTAS Y OPCIONES
+========================================= */
+
+.contacto-pregunta {
+  padding: 14px 0;
+  border-bottom: 1px solid #DCEBDD;
+}
+
+.contacto-pregunta:last-child {
+  border-bottom: none;
+}
+
+.contacto-pregunta h3 {
+  margin: 0 0 10px;
+  color: #A13F50;
+  font-size: 16px;
+  font-weight: 850;
+  line-height: 1.4;
+}
+
+.contacto-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.contacto-opciones-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 20px;
+}
+
+.contacto-opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #394A40;
+  font-size: 15px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.contacto-opcion input {
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: #A13F50;
+  cursor: pointer;
+}
+
+.contacto-opcion span {
+  flex: 1;
+}
+
+.contacto-opcion:hover span {
+  color: #A13F50;
+}
+
+.contacto-otro {
+  width: 100%;
+  max-width: 450px;
+  min-height: 40px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1px solid #D7C3AA;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* =========================================
+   INFORMACIÓN DE CIERRE DE PREGUNTAS
+========================================= */
+
+.contacto-informacion {
+  margin-top: 18px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid #B9D2B9;
+  border-radius: 10px;
+  background: #DCEBDD;
+  color: #315B43;
+}
+
+.contacto-informacion svg {
+  flex-shrink: 0;
+  color: #A13F50;
+}
+
+.contacto-informacion strong {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* =========================================
+   NAVEGACIÓN DEL FORMULARIO
+========================================= */
+
+.contacto-navegacion {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.contacto-btn-anterior,
+.contacto-btn-siguiente {
+  min-height: 46px;
+  padding: 0 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.contacto-btn-anterior {
+  background: #E9DCCB;
+  color: #315B43;
+}
+
+.contacto-btn-siguiente {
+  background: #315B43;
+  color: #FFFFFF;
+}
+
+.contacto-btn-anterior:hover,
+.contacto-btn-siguiente:hover {
+  transform: translateY(-2px);
+}
+
+.contacto-btn-anterior:hover {
+  background: #D7C3AA;
+}
+
+.contacto-btn-siguiente:hover {
+  background: #244833;
+}
+
+/* =========================================
+   CUESTIONARIO FINALIZADO
+========================================= */
+
+.contacto-finalizado {
+  min-height: 330px;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #315B43;
+}
+
+.contacto-finalizado h2 {
+  margin: 20px 0 10px;
+  color: #A13F50;
+  font-size: 29px;
+}
+
+.contacto-finalizado p {
+  max-width: 600px;
+  color: #394A40;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.contacto-finalizado button {
+  min-height: 46px;
+  margin-top: 15px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 7px;
+  background: #315B43;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* =========================================
+   CLASIFICACIÓN COMERCIAL
+========================================= */
+
+.contacto-clasificacion {
+  width: calc(100% - 50px);
+  max-width: 1320px;
+  margin: 0 auto 25px;
+  overflow: hidden;
+  border: 1px solid #D7C3AA;
+  border-radius: 15px;
+  background: #FFFFFF;
+}
+
+.contacto-clasificacion-titulo {
+  min-height: 52px;
+  padding: 9px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  background: #315B43;
+  color: #FFFFFF;
+}
+
+.contacto-clasificacion-titulo span {
+  color: #DCEBDD;
+  font-size: 30px;
+}
+
+.contacto-clasificacion-titulo h2 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: clamp(18px, 2.5vw, 27px);
+  font-weight: 900;
+  text-align: center;
+}
+
+/* TARJETAS */
+
+.contacto-tarjetas {
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.contacto-tarjeta {
+  min-width: 0;
+  min-height: 250px;
+  padding: 0 10px 10px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #D7C3AA;
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.contacto-tarjeta h3 {
+  min-height: 46px;
+  margin: 0 -10px 10px;
+  padding: 10px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: clamp(14px, 1.5vw, 19px);
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.contacto-tarjeta p {
+  margin: 0;
+  padding: 5px 5px 13px;
+  color: #394A40;
+  font-size: clamp(13px, 1.25vw, 15px);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.contacto-accion {
+  min-height: 70px;
+  margin-top: auto;
+  padding: 11px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-radius: 9px;
+  color: #FFFFFF;
+}
+
+.contacto-accion svg {
+  flex-shrink: 0;
+}
+
+.contacto-accion strong {
+  font-size: clamp(13px, 1.25vw, 16px);
+  line-height: 1.3;
+}
+
+/* A. CALIENTE */
+
+.contacto-caliente {
+  background: #DCEBDD;
+  border-color: #9BBF9E;
+}
+
+.contacto-caliente h3,
+.contacto-caliente .contacto-accion {
+  background: #55745A;
+}
+
+/* B. INTERESADO */
+
+.contacto-interesado {
+  background: #F5E5E8;
+  border-color: #D9A5AD;
+}
+
+.contacto-interesado h3,
+.contacto-interesado .contacto-accion {
+  background: #A13F50;
+}
+
+/* C. EXPLORATORIO */
+
+.contacto-exploratorio {
+  background: #F5EFE7;
+  border-color: #D7C3AA;
+}
+
+.contacto-exploratorio h3,
+.contacto-exploratorio .contacto-accion {
+  background: #315B43;
+}
+
+/* D. NO CALIFICADO */
+
+.contacto-no-calificado {
+  background: #E9DCCB;
+  border-color: #D7C3AA;
+}
+
+.contacto-no-calificado h3,
+.contacto-no-calificado .contacto-accion {
+  background: #55745A;
+}
+
+.contacto-no-calificado h3 {
+  font-size: clamp(12px, 1.3vw, 17px);
+}
+
+/* =========================================
+   ADVERTENCIA FINAL
+========================================= */
+
+.contacto-advertencia {
+  width: calc(100% - 50px);
+  max-width: 1320px;
+  min-height: 80px;
+  margin: 0 auto;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #D7C3AA;
+  border-radius: 13px;
+  background: #E9DCCB;
+  color: #315B43;
+}
+
+.contacto-advertencia > svg {
+  flex-shrink: 0;
+  color: #A13F50;
+}
+
+.contacto-advertencia-linea {
+  width: 3px;
+  height: 48px;
+  flex-shrink: 0;
+  background: #A13F50;
+}
+
+.contacto-advertencia p {
+  margin: 0;
+  color: #394A40;
+  font-size: 14px;
+  font-weight: 650;
+  font-style: italic;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .contacto-hero {
+    padding: 22px;
+    gap: 20px;
+  }
+
+  .contacto-hero-iconos {
+    width: 100px;
+    min-width: 100px;
+  }
+
+  .contacto-hero-iconos svg {
+    width: 65px;
+    height: 65px;
+  }
+
+  .contacto-cuestionario {
+    padding: 17px;
+  }
+
+  .contacto-tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .contacto-tarjeta {
+    min-height: 235px;
+  }
+
+  .contacto-tarjeta h3 {
+    font-size: 17px;
+  }
+
+  .contacto-tarjeta p {
+    font-size: 15px;
+  }
+
+  .contacto-accion strong {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   CELULAR
+========================================= */
+
+@media (max-width: 650px) {
+  .contacto-page {
+    padding-top: 10px;
+  }
+
+  .contacto-hero {
+    width: calc(100% - 20px);
+    min-height: auto;
+    padding: 22px 15px;
+    flex-direction: column;
+    gap: 13px;
+    border-radius: 18px;
+  }
+
+  .contacto-hero-iconos {
+    width: auto;
+    min-width: 0;
+  }
+
+  .contacto-hero-iconos svg {
+    width: 55px;
+    height: 55px;
+  }
+
+  .contacto-hero-linea {
+    width: 75%;
+    height: 2px;
+  }
+
+  .contacto-hero-texto h1 {
+    font-size: clamp(21px, 6vw, 30px);
+    line-height: 1.25;
+  }
+
+  .contacto-hero-texto h1 br {
+    display: none;
+  }
+
+  .contacto-hero-texto p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .contacto-cuestionario,
+  .contacto-clasificacion,
+  .contacto-advertencia {
+    width: calc(100% - 20px);
+  }
+
+  .contacto-cuestionario {
+    padding: 12px;
+  }
+
+  .contacto-progreso-texto {
+    font-size: 12px;
+  }
+
+  .contacto-etapa-titulo {
+    padding: 8px 10px;
+  }
+
+  .contacto-etapa-titulo h2 {
+    font-size: 16px;
+  }
+
+  .contacto-panel {
+    padding: 12px;
+  }
+
+  .contacto-datos-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .contacto-campo {
+    font-size: 15px;
+  }
+
+  .contacto-pregunta h3 {
+    font-size: 16px;
+  }
+
+  .contacto-opciones-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contacto-opcion {
+    font-size: 15px;
+  }
+
+  .contacto-informacion {
+    padding: 13px;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .contacto-informacion svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .contacto-informacion strong {
+    font-size: 14px;
+  }
+
+  .contacto-btn-anterior,
+  .contacto-btn-siguiente {
+    min-height: 44px;
+    padding: 0 13px;
+    font-size: 14px;
+  }
+
+  .contacto-clasificacion-titulo {
+    padding: 12px 8px;
+    gap: 7px;
+  }
+
+  .contacto-clasificacion-titulo span {
+    font-size: 24px;
+  }
+
+  .contacto-clasificacion-titulo h2 {
+    font-size: 16px;
+  }
+
+  .contacto-tarjetas {
+    grid-template-columns: 1fr;
+    padding: 7px;
+  }
+
+  .contacto-tarjeta {
+    min-height: 200px;
+  }
+
+  .contacto-tarjeta h3 {
+    min-height: 45px;
+    font-size: 17px;
+  }
+
+  .contacto-tarjeta p {
+    font-size: 15px;
+  }
+
+  .contacto-accion {
+    min-height: 63px;
+  }
+
+  .contacto-accion strong {
+    font-size: 15px;
+  }
+
+  .contacto-advertencia {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .contacto-advertencia > svg {
+    width: 35px;
+    height: 35px;
+  }
+
+  .contacto-advertencia-linea {
+    height: 65px;
+  }
+
+  .contacto-advertencia p {
+    font-size: 12px;
+    text-align: left;
+  }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+.contacto-page button:focus-visible,
+.contacto-page input:focus-visible {
+  outline: 3px solid #A13F50;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contacto-page *,
+  .contacto-page *::before,
+  .contacto-page *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

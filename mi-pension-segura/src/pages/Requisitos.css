@@ -1,3 +1,18 @@
+/* =========================================
+   PALETA DE COLORES
+========================================= */
+
+:root {
+  --verde: #315B43;
+  --verde-secundario: #55745A;
+  --verde-salvia: #E7E8DE;
+  --vino: #A13F50;
+  --beige: #E9DCCB;
+  --beige-claro: #F5EFE7;
+  --cafe: #76563F;
+  --texto: #394A40;
+  --borde: #D7C3AA;
+}
 
 /* =========================================
    CONFIGURACIÓN GENERAL
@@ -7,7 +22,7 @@
   width: 100%;
   overflow: hidden;
   background: #FFFFFF;
-  color: #193D2C;
+  color: var(--texto);
   font-family: inherit;
 }
 
@@ -41,7 +56,7 @@
 .requisitos-etiqueta,
 .requisitos-kicker {
   display: inline-block;
-  color: #C00032;
+  color: var(--vino);
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -51,7 +66,7 @@
 .requisitos-intro h1 {
   max-width: 850px;
   margin: 15px 0 18px;
-  color: #193D2C;
+  color: var(--verde);
   font-size: clamp(2.5rem, 4.2vw, 4.3rem);
   font-weight: 800;
   line-height: 1.08;
@@ -71,7 +86,7 @@
   align-items: flex-start;
   gap: 16px;
   padding: 25px;
-  background: #244B3A;
+  background: var(--verde);
   border-radius: 14px;
 }
 
@@ -102,8 +117,8 @@
   gap: 12px;
   padding: 22px 0;
   margin-bottom: 55px;
-  border-top: 1px solid #D8E2D1;
-  border-bottom: 1px solid #D8E2D1;
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
 }
 
 .requisitos-navegacion a {
@@ -113,7 +128,7 @@
   min-height: 45px;
   padding: 10px 22px;
   border-radius: 30px;
-  background: #244B3A;
+  background: var(--verde);
   color: #FFFFFF;
   font-size: 0.98rem;
   font-weight: 700;
@@ -121,7 +136,7 @@
 }
 
 .requisitos-navegacion a:hover {
-  background: #C00032;
+  background: var(--vino);
   color: #FFFFFF;
 }
 
@@ -149,7 +164,7 @@
 
 .requisitos-seccion-encabezado h2 {
   margin: 12px 0 15px;
-  color: #193D2C;
+  color: var(--verde);
   font-size: clamp(2rem, 3.1vw, 3rem);
   line-height: 1.15;
   letter-spacing: -0.8px;
@@ -175,12 +190,12 @@
 }
 
 .requisitos-sello.verde {
-  background: #244B3A;
+  background: var(--verde);
   color: #FFFFFF;
 }
 
 .requisitos-sello.rojo {
-  background: #C00032;
+  background: var(--vino);
   color: #FFFFFF;
 }
 
@@ -202,13 +217,17 @@
 }
 
 .requisito-regimen-verde {
-  background: #244B3A;
-  color: #FFFFFF;
+  background: var(--verde-salvia);
+  color: var(--texto);
+  border: 1px solid #D2D5C7;
+  border-top: 6px solid var(--verde);
 }
 
 .requisito-regimen-rojo {
-  background: #C00032;
-  color: #FFFFFF;
+  background: #F3E9E7;
+  color: var(--texto);
+  border: 1px solid #DCC1C2;
+  border-top: 6px solid var(--vino);
 }
 
 .regimen-cabecera {
@@ -222,7 +241,7 @@
 
 .regimen-etiqueta {
   display: block;
-  color: #FFFFFF;
+  color: var(--texto);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 1.3px;
@@ -230,28 +249,28 @@
 
 .regimen-cabecera h3 {
   margin: 8px 0 0;
-  color: #FFFFFF;
+  color: var(--verde);
   font-size: 2rem;
   line-height: 1.15;
 }
 
 .requisito-regimen-rojo .regimen-cabecera h3 {
-  color: #FFFFFF;
+  color: var(--vino);
 }
 
 .regimen-fecha {
   display: inline-flex;
   padding: 9px 13px;
   border-radius: 30px;
-  background: #FFFFFF;
-  color: #193D2C;
+  background: var(--beige);
+  color: var(--cafe);
   font-size: 0.84rem;
   font-weight: 700;
 }
 
 .regimen-descripcion {
   margin: 0 0 25px;
-  color: #FFFFFF;
+  color: var(--texto);
   font-size: 1rem;
   line-height: 1.75;
 }
@@ -269,6 +288,7 @@
   justify-content: center;
   min-height: 105px;
   padding: 15px 12px;
+  border: 1px solid var(--borde);
   border-radius: 10px;
   background: #FFFFFF;
   text-align: center;
@@ -282,19 +302,23 @@
 }
 
 .regimen-dato strong {
-  color: #244B3A;
+  color: var(--verde);
   font-size: 1.55rem;
   line-height: 1.2;
 }
 
 .requisito-regimen-rojo .regimen-dato strong {
-  color: #C00032;
+  color: var(--vino);
 }
 
 .requisito-regimen h4 {
   margin: 0 0 18px;
-  color: #FFFFFF;
+  color: var(--verde);
   font-size: 1.25rem;
+}
+
+.requisito-regimen-rojo h4 {
+  color: var(--vino);
 }
 
 /* =========================================
@@ -314,14 +338,14 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  color: #394A40;
+  color: var(--texto);
   font-size: 0.98rem;
   line-height: 1.65;
 }
 
 .requisito-regimen .requisito-item,
 .issste-bloque .requisito-item {
-  color: #FFFFFF;
+  color: var(--texto);
 }
 
 .requisito-check {
@@ -333,12 +357,12 @@
   height: 24px;
   margin-top: 1px;
   border-radius: 50%;
-  background: #FFFFFF;
-  color: #193D2C;
+  background: var(--beige);
+  color: var(--verde);
 }
 
 .requisito-regimen-rojo .requisito-check {
-  color: #C00032;
+  color: var(--vino);
 }
 
 /* =========================================
@@ -352,18 +376,18 @@
   margin-top: 28px;
   padding: 18px;
   border-radius: 10px;
-  background: #FFFFFF;
+  background: var(--beige);
 }
 
 .regimen-aclaracion svg {
   flex-shrink: 0;
   margin-top: 2px;
-  color: #C00032;
+  color: var(--cafe);
 }
 
 .regimen-aclaracion p {
   margin: 0;
-  color: #46564C;
+  color: #493D33;
   font-size: 0.92rem;
   line-height: 1.65;
 }
@@ -378,7 +402,7 @@
   gap: 22px;
   margin-top: 25px;
   padding: 30px 34px;
-  border: 1px solid #D8E2D1;
+  border: 1px solid var(--borde);
   border-radius: 14px;
   background: #FFFFFF;
 }
@@ -391,13 +415,13 @@
   width: 55px;
   height: 55px;
   border-radius: 12px;
-  background: #244B3A;
+  background: var(--verde);
   color: #FFFFFF;
 }
 
 .documentos-texto h3 {
   margin: 0 0 10px;
-  color: #193D2C;
+  color: var(--verde);
   font-size: 1.35rem;
 }
 
@@ -413,7 +437,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #C00032;
+  color: var(--vino);
   font-size: 0.98rem;
   font-weight: 800;
   line-height: 1.5;
@@ -431,8 +455,8 @@
 .requisitos-issste {
   padding: 42px;
   border-radius: 16px;
-  background: #FFFFFF;
-  border: 1px solid #D8E2D1;
+  background: var(--verde-salvia);
+  border: 1px solid #D2D5C7;
 }
 
 .issste-bloques {
@@ -450,32 +474,36 @@
 }
 
 .issste-bloque-verde {
-  background: #244B3A;
+  background: #FFFFFF;
+  border: 1px solid var(--borde);
+  border-top: 6px solid var(--verde);
 }
 
 .issste-bloque-rojo {
-  background: #C00032;
+  background: #F3E9E7;
+  border: 1px solid #DCC1C2;
+  border-top: 6px solid var(--vino);
 }
 
 .issste-bloque-titulo {
   padding-bottom: 25px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid var(--borde);
 }
 
 .issste-bloque-titulo h3 {
   margin: 10px 0 12px;
-  color: #FFFFFF;
+  color: var(--verde);
   font-size: 1.9rem;
   line-height: 1.2;
 }
 
 .issste-bloque-rojo .issste-bloque-titulo h3 {
-  color: #FFFFFF;
+  color: var(--vino);
 }
 
 .issste-bloque-titulo p {
   margin: 0;
-  color: #FFFFFF;
+  color: var(--texto);
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -485,7 +513,11 @@
 }
 
 .issste-bloque-contenido h4 {
-  color: #FFFFFF;
+  color: var(--verde);
+}
+
+.issste-bloque-rojo .issste-bloque-contenido h4 {
+  color: var(--vino);
 }
 
 .issste-requisitos-destacados {
@@ -501,18 +533,19 @@
   justify-content: center;
   min-height: 105px;
   padding: 18px;
+  border: 1px solid var(--borde);
   border-radius: 10px;
   background: #FFFFFF;
 }
 
 .issste-requisitos-destacados strong {
-  color: #244B3A;
+  color: var(--verde);
   font-size: 1.75rem;
   line-height: 1.2;
 }
 
 .issste-bloque-rojo .issste-requisitos-destacados strong {
-  color: #C00032;
+  color: var(--vino);
 }
 
 .issste-requisitos-destacados span {
@@ -524,7 +557,7 @@
 
 .issste-nota {
   margin: 0 0 20px;
-  color: #FFFFFF;
+  color: var(--texto);
   font-size: 0.96rem;
   line-height: 1.7;
 }
@@ -533,24 +566,29 @@
   margin-bottom: 25px;
 }
 
+/* =========================================
+   AVISOS
+========================================= */
+
 .requisitos-aviso {
   display: flex;
   align-items: flex-start;
   gap: 15px;
   margin-top: 25px;
   padding: 22px 25px;
+  border: 1px solid var(--borde);
   border-radius: 12px;
-  background: #d4ccb5;
+  background: var(--beige);
 }
 
 .requisitos-aviso svg {
   flex-shrink: 0;
-  color: #FFFFFF;
+  color: var(--cafe);
 }
 
 .requisitos-aviso p {
   margin: 0;
-  color: #FFFFFF;
+  color: #493D33;
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -562,7 +600,7 @@
 .requisitos-bienestar {
   padding: 42px;
   border-radius: 16px;
-  background: #d8d2c0;
+  background: var(--verde-salvia);
 }
 
 .bienestar-contenido {
@@ -575,6 +613,7 @@
 .bienestar-documentos {
   min-width: 0;
   padding: 30px;
+  border: 1px solid var(--borde);
   border-radius: 13px;
   background: #FFFFFF;
 }
@@ -582,7 +621,7 @@
 .bienestar-condiciones h3,
 .bienestar-documentos h3 {
   margin: 0 0 22px;
-  color: #193D2C;
+  color: var(--verde);
   font-size: 1.5rem;
 }
 
@@ -592,18 +631,19 @@
   gap: 12px;
   margin-top: 28px;
   padding: 18px;
+  border: 1px solid #DCC1C2;
   border-radius: 10px;
-  background: #C00032;
+  background: #F0E2D8;
 }
 
 .bienestar-nota svg {
   flex-shrink: 0;
-  color: #FFFFFF;
+  color: #6F3540;
 }
 
 .bienestar-nota p {
   margin: 0;
-  color: #FFFFFF;
+  color: #6F3540;
   font-size: 0.94rem;
   line-height: 1.65;
 }
@@ -617,7 +657,7 @@
 
 .bienestar-documentos-encabezado > svg {
   flex-shrink: 0;
-  color: #C00032;
+  color: var(--vino);
 }
 
 .bienestar-documentos-encabezado h3 {
@@ -639,8 +679,9 @@
   align-items: flex-start;
   gap: 20px;
   padding: 30px 35px;
+  border-left: 7px solid var(--vino);
   border-radius: 14px;
-  background: #C00032;
+  background: var(--verde);
 }
 
 .requisitos-final-icono {
@@ -651,8 +692,8 @@
   width: 55px;
   height: 55px;
   border-radius: 12px;
-  background: #FFFFFF;
-  color: #C00032;
+  background: var(--beige);
+  color: var(--verde);
 }
 
 .requisitos-final h2 {
@@ -940,7 +981,7 @@
 ========================================= */
 
 .requisitos-page a:focus-visible {
-  outline: 3px solid #C00032;
+  outline: 3px solid var(--vino);
   outline-offset: 4px;
 }
 

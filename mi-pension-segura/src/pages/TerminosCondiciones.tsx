@@ -1,4 +1,5 @@
 
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   ShieldCheck,
@@ -40,7 +41,7 @@ const secciones = [
     contenido: (
       <>
         <p>
-          Respaldo pleno  es un proyecto informativo independiente que busca
+         Resplado Pleno es un proyecto informativo independiente que busca
           facilitar la comprensión de los temas relacionados con las pensiones
           y acercar a las personas a opciones de orientación.
         </p>
@@ -153,7 +154,7 @@ const secciones = [
       <>
         <p>
           Los textos, elementos gráficos, estructura y demás materiales
-          originales de respaldo pleno forman parte del contenido del
+            de Respaldo Pleno forman parte del contenido del
           proyecto, salvo aquellos que pertenezcan a terceros.
         </p>
         <p>
@@ -175,7 +176,7 @@ const secciones = [
           instituciones para facilitar la consulta de información.
         </p>
         <p>
-          respaldo pleno no controla el contenido, disponibilidad ni las
+         Respaldo Pleno no controla el contenido, disponibilidad ni las
           políticas de esos sitios externos. Te recomendamos revisar sus
           condiciones y confirmar que se trate de páginas oficiales antes de
           compartir información o realizar trámites.
@@ -204,6 +205,14 @@ const secciones = [
 ];
 
 function TerminosCondiciones() {
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "auto",
+    });
+  }, []);
+
   return (
     <div className="terminos-page">
 
@@ -247,7 +256,7 @@ function TerminosCondiciones() {
         <div>
           <strong>Antes de continuar</strong>
           <p>
-            respaldo pleno es un proyecto informativo independiente.
+           Respaldo Plenoa es un proyecto informativo independiente.
             El contenido de este sitio no sustituye la información ni los
             procedimientos oficiales de las instituciones correspondientes.
           </p>

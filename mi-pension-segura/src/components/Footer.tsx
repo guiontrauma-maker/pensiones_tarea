@@ -64,7 +64,7 @@ pensiones integrales y acompañamiento en tu jubilación
           <Link to="/">Inicio</Link>
           <Link to="/pensiones">Tipos de pensión</Link>
           <Link to="/requisitos">Requisitos</Link>
-          <Link to="/tramites">Guía de trámites</Link>
+          <Link to="/contacto">Contacto</Link>
           <Link to="/terminos">
   Términos y condiciones
 </Link>
@@ -100,7 +100,7 @@ pensiones integrales y acompañamiento en tu jubilación
       {/* PARTE INFERIOR */}
       <div className="footer-final">
         <p>
-          © {new Date().getFullYear()} Mi Pensión Segura. Todos los derechos reservados.
+          © {new Date().getFullYear()}Respaldo Plenoa. Todos los derechos reservados.
         </p>
 
        

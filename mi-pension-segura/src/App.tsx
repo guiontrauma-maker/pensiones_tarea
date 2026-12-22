@@ -1,5 +1,6 @@
 
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 
 // COMPONENTES
 import Header from "./components/Header";
@@ -12,83 +13,39 @@ import Requisitos from "./pages/Requisitos";
 import PreguntasFrecuentes from "./pages/PreguntasFrecuentes";
 import TerminosCondiciones from "./pages/TerminosCondiciones";
 import AvisoPrivacidad from "./pages/AvisoPrivacidad";
-import PaginaTemporal from "./pages/PaginaTemporal";
+import Contacto from "./pages/Contacto";
+
+// REGRESAR AL INICIO DE CADA PÁGINA
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, [pathname]);
+
+  return null;
+}
 
 function App() {
   return (
     <>
+      <ScrollToTop />
+
       <Header />
 
       <main>
         <Routes>
-          {/* INICIO */}
-          <Route
-            path="/"
-            element={<Inicio />}
-          />
-
-          {/* TIPOS DE PENSIÓN */}
-          <Route
-            path="/pensiones"
-            element={<Pensiones />}
-          />
-
-          {/* REQUISITOS */}
-          <Route
-            path="/requisitos"
-            element={<Requisitos />}
-          />
-
-          {/* GUÍA DE TRÁMITES */}
-          <Route
-            path="/tramites"
-            element={
-              <PaginaTemporal
-                titulo="Guía de trámites"
-                descripcion="Aprende cómo realizar tus trámites."
-              />
-            }
-          />
-
-          {/* PREGUNTAS FRECUENTES */}
-          <Route
-            path="/preguntas"
-            element={<PreguntasFrecuentes />}
-          />
-
-          {/* GLOSARIO */}
-          <Route
-            path="/glosario"
-            element={
-              <PaginaTemporal
-                titulo="Glosario"
-                descripcion="Conoce los términos relacionados con las pensiones."
-              />
-            }
-          />
-
-          {/* CONTACTO */}
-          <Route
-            path="/contacto"
-            element={
-              <PaginaTemporal
-                titulo="Contacto"
-                descripcion="Estamos aquí para orientarte."
-              />
-            }
-          />
-
-          {/* TÉRMINOS Y CONDICIONES */}
-          <Route
-            path="/terminos"
-            element={<TerminosCondiciones />}
-          />
-
-          {/* AVISO DE PRIVACIDAD */}
-          <Route
-            path="/aviso-privacidad"
-            element={<AvisoPrivacidad />}
-          />
+          <Route path="/" element={<Inicio />} />
+          <Route path="/pensiones" element={<Pensiones />} />
+          <Route path="/requisitos" element={<Requisitos />} />
+          <Route path="/preguntas" element={<PreguntasFrecuentes />} />
+          <Route path="/contacto" element={<Contacto />} />
+          <Route path="/terminos" element={<TerminosCondiciones />} />
+          <Route path="/aviso-privacidad" element={<AvisoPrivacidad />} />
         </Routes>
       </main>
 
