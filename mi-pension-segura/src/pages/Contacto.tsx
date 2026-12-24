@@ -1,11 +1,7 @@
-
 import { useState } from "react";
 import {
   UsersRound,
   Info,
-  Phone,
-  CalendarDays,
-  Ban,
   ChevronLeft,
   ChevronRight,
   CheckCircle2,
