@@ -235,7 +235,7 @@ function Contacto() {
 
     const mensaje = `
 ¡NUEVO CUESTIONARIO DE INGRESO!
-MI PENSIÓN SEGURA
+Respaldo PLeno
 
 DATOS PERSONALES
 
@@ -562,103 +562,7 @@ ${respuestasTexto}
         )}
       </section>
 
-      {/* CLASIFICACIÓN COMERCIAL */}
-      <section className="contacto-clasificacion">
-        <div className="contacto-clasificacion-titulo">
-          <span>★</span>
-          <h2>CLASIFICACIÓN COMERCIAL DEL PROSPECTO</h2>
-        </div>
-
-        <div className="contacto-tarjetas">
-          <article className="contacto-tarjeta contacto-caliente">
-            <h3>A. CALIENTE</h3>
-
-            <p>
-              Quiere iniciar pronto, tiene documentación o disposición para
-              obtenerla, acepta evaluar costos y está disponible para contacto.
-            </p>
-
-            <div className="contacto-accion">
-              <Phone size={34} />
-
-              <strong>
-                Acción:
-                <br />
-                Llamada prioritaria
-              </strong>
-            </div>
-          </article>
-
-          <article className="contacto-tarjeta contacto-interesado">
-            <h3>B. INTERESADO</h3>
-
-            <p>
-              Tiene una necesidad real, pero requiere conocer el procedimiento,
-              revisar documentos o consultar la decisión.
-            </p>
-
-            <div className="contacto-accion">
-              <CalendarDays size={34} />
-
-              <strong>
-                Acción:
-                <br />
-                Seguimiento cercano
-              </strong>
-            </div>
-          </article>
-
-          <article className="contacto-tarjeta contacto-exploratorio">
-            <h3>C. EXPLORATORIO</h3>
-
-            <p>
-              No tiene urgencia y principalmente busca información.
-            </p>
-
-            <div className="contacto-accion">
-              <Info size={34} />
-
-              <strong>
-                Acción:
-                <br />
-                Seguimiento informativo, sin prioridad inmediata
-              </strong>
-            </div>
-          </article>
-
-          <article className="contacto-tarjeta contacto-no-calificado">
-            <h3>D. NO CALIFICADO / BAJA PRIORIDAD</h3>
-
-            <p>
-              No muestra interés en avanzar, no acepta evaluación del servicio
-              o no hay información suficiente para identificar una necesidad.
-            </p>
-
-            <div className="contacto-accion">
-              <Ban size={34} />
-
-              <strong>
-                Acción:
-                <br />
-                No priorizar; permitir reevaluación si cambia su situación
-              </strong>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {/* AVISO FINAL */}
-      <section className="contacto-advertencia">
-        
-
-        <div className="contacto-advertencia-linea" />
-
-        <p>
-          La clasificación es comercial y preliminar. No determina por sí sola
-          la elegibilidad legal ni garantiza un aumento o concesión de pensión.
-          Todo caso requiere revisión documental y evaluación individual.
-        </p>
-      </section>
+  
     </main>
   );
 }

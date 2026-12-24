@@ -2033,3 +2033,18 @@
     top: 44% !important;
   }
 }
+/* EVITAR DESTELLOS MIENTRAS CARGAN LAS IMÁGENES */
+.hero-fondo,
+.pension-imagen,
+.orientacion-imagen,
+.confianza-logo-contenedor {
+  background-color: #DCEBDD;
+  overflow: hidden;
+}
+
+.hero-imagen,
+.pension-imagen img,
+.orientacion-imagen img,
+.confianza-logo-contenedor img {
+  display: block;
+}
